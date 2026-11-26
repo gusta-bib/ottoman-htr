@@ -143,3 +143,9 @@ and per `source_pool`. Without `--apply` the script only reports what it would c
 ## License
 
 To be confirmed by the authors before release (the previous release notes referred to CC BY 4.0).
+
+## Osman Ağa test set
+
+The third test set (201 expert-verified lines from the Osman Ağa manuscript, CHURRO dataset) is described in
+`test_data/Osman_Aga_201/README.md`; predictions and statistics are in `evaluation_results/osman_aga_201/`.
+The instruction prompts of each model are listed in `data_pipeline/prompts/README.md`.
