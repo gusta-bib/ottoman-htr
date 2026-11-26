@@ -1,0 +1,610 @@
+{
+ "riqa157": {
+  "base_tied": {
+   "total_edits": 6938,
+   "ref_chars": 13969,
+   "categories": {
+    "systematic_ya_kaf": {
+     "count": 339,
+     "pct_of_edits": 4.886134332660709,
+     "per_1000_ref_chars": 24.26802204882239
+    },
+    "orthographic_variation": {
+     "count": 634,
+     "pct_of_edits": 9.138080138368405,
+     "per_1000_ref_chars": 45.38621232729616
+    },
+    "recognition_failure": {
+     "count": 5965,
+     "pct_of_edits": 85.97578552897089,
+     "per_1000_ref_chars": 427.01696613930847
+    }
+   },
+   "ya_kaf_confusions": {
+    "U+06CC->U+064A": 246,
+    "U+06CC->U+0649": 85,
+    "U+06AD->U+0643": 8
+   },
+   "inserted_latin_letters": {},
+   "inserted_diacritics": {
+    "U+064E ARABIC FATHA": 20,
+    "U+064B ARABIC FATHATAN": 16,
+    "U+0651 ARABIC SHADDA": 5,
+    "U+0652 ARABIC SUKUN": 4,
+    "U+0650 ARABIC KASRA": 4,
+    "U+064F ARABIC DAMMA": 2
+   }
+  },
+  "azra1": {
+   "total_edits": 3064,
+   "ref_chars": 13969,
+   "categories": {
+    "systematic_ya_kaf": {
+     "count": 39,
+     "pct_of_edits": 1.272845953002611,
+     "per_1000_ref_chars": 2.791896341899921
+    },
+    "orthographic_variation": {
+     "count": 316,
+     "pct_of_edits": 10.313315926892951,
+     "per_1000_ref_chars": 22.621519077958336
+    },
+    "recognition_failure": {
+     "count": 2709,
+     "pct_of_edits": 88.41383812010444,
+     "per_1000_ref_chars": 193.9294151335099
+    }
+   },
+   "ya_kaf_confusions": {
+    "U+06AD->U+0643": 16,
+    "U+06CC->U+064A": 14,
+    "U+0643->U+06A9": 4,
+    "U+0643->U+06AD": 4,
+    "U+06CC->U+0649": 1
+   },
+   "inserted_latin_letters": {},
+   "inserted_diacritics": {
+    "U+064B ARABIC FATHATAN": 2
+   }
+  },
+  "azra2_matched": {
+   "total_edits": 5022,
+   "ref_chars": 13969,
+   "categories": {
+    "systematic_ya_kaf": {
+     "count": 683,
+     "pct_of_edits": 13.60015929908403,
+     "per_1000_ref_chars": 48.893979526093496
+    },
+    "orthographic_variation": {
+     "count": 454,
+     "pct_of_edits": 9.040223018717642,
+     "per_1000_ref_chars": 32.500536903142674
+    },
+    "recognition_failure": {
+     "count": 3885,
+     "pct_of_edits": 77.35961768219833,
+     "per_1000_ref_chars": 278.115827904646
+    }
+   },
+   "ya_kaf_confusions": {
+    "U+06CC->U+064A": 432,
+    "U+06CC->U+0649": 200,
+    "U+0643->U+06AD": 44,
+    "U+0643->U+06A9": 4,
+    "U+06AD->U+0643": 3
+   },
+   "inserted_latin_letters": {},
+   "inserted_diacritics": {
+    "U+064B ARABIC FATHATAN": 15,
+    "U+0651 ARABIC SHADDA": 4,
+    "U+0640 ARABIC TATWEEL": 1,
+    "U+0650 ARABIC KASRA": 1
+   }
+  },
+  "azra2_scaled": {
+   "total_edits": 5815,
+   "ref_chars": 13969,
+   "categories": {
+    "systematic_ya_kaf": {
+     "count": 703,
+     "pct_of_edits": 12.089423903697334,
+     "per_1000_ref_chars": 50.325721239888324
+    },
+    "orthographic_variation": {
+     "count": 583,
+     "pct_of_edits": 10.02579535683577,
+     "per_1000_ref_chars": 41.73527095711933
+    },
+    "recognition_failure": {
+     "count": 4529,
+     "pct_of_edits": 77.88478073946689,
+     "per_1000_ref_chars": 324.21791108883957
+    }
+   },
+   "ya_kaf_confusions": {
+    "U+06CC->U+064A": 458,
+    "U+06CC->U+0649": 190,
+    "U+0643->U+06AD": 44,
+    "U+0643->U+06A9": 6,
+    "U+06AD->U+0643": 5
+   },
+   "inserted_latin_letters": {},
+   "inserted_diacritics": {
+    "U+064B ARABIC FATHATAN": 20,
+    "U+0651 ARABIC SHADDA": 4,
+    "U+0650 ARABIC KASRA": 1
+   }
+  },
+  "azra1_continued": {
+   "total_edits": 4550,
+   "ref_chars": 13969,
+   "categories": {
+    "systematic_ya_kaf": {
+     "count": 628,
+     "pct_of_edits": 13.802197802197803,
+     "per_1000_ref_chars": 44.95668981315771
+    },
+    "orthographic_variation": {
+     "count": 419,
+     "pct_of_edits": 9.208791208791208,
+     "per_1000_ref_chars": 29.99498890400172
+    },
+    "recognition_failure": {
+     "count": 3503,
+     "pct_of_edits": 76.98901098901099,
+     "per_1000_ref_chars": 250.76956117116472
+    }
+   },
+   "ya_kaf_confusions": {
+    "U+06CC->U+064A": 426,
+    "U+06CC->U+0649": 155,
+    "U+0643->U+06AD": 34,
+    "U+06AD->U+0643": 9,
+    "U+0643->U+06A9": 4
+   },
+   "inserted_latin_letters": {},
+   "inserted_diacritics": {
+    "U+064B ARABIC FATHATAN": 22,
+    "U+0651 ARABIC SHADDA": 2
+   }
+  },
+  "azra_joint": {
+   "total_edits": 5088,
+   "ref_chars": 13969,
+   "categories": {
+    "systematic_ya_kaf": {
+     "count": 383,
+     "pct_of_edits": 7.52751572327044,
+     "per_1000_ref_chars": 27.41785381917102
+    },
+    "orthographic_variation": {
+     "count": 545,
+     "pct_of_edits": 10.711477987421384,
+     "per_1000_ref_chars": 39.014961700909154
+    },
+    "recognition_failure": {
+     "count": 4160,
+     "pct_of_edits": 81.76100628930817,
+     "per_1000_ref_chars": 297.8022764693249
+    }
+   },
+   "ya_kaf_confusions": {
+    "U+06CC->U+064A": 228,
+    "U+06CC->U+0649": 75,
+    "U+0643->U+06A9": 44,
+    "U+0643->U+06AD": 29,
+    "U+06AD->U+0643": 6,
+    "U+06AD->U+06A9": 1
+   },
+   "inserted_latin_letters": {},
+   "inserted_diacritics": {
+    "U+064B ARABIC FATHATAN": 20,
+    "U+0651 ARABIC SHADDA": 4
+   }
+  },
+  "crnn_curated": {
+   "total_edits": 2390,
+   "ref_chars": 13969,
+   "categories": {
+    "systematic_ya_kaf": {
+     "count": 14,
+     "pct_of_edits": 0.5857740585774058,
+     "per_1000_ref_chars": 1.002219199656382
+    },
+    "orthographic_variation": {
+     "count": 315,
+     "pct_of_edits": 13.179916317991632,
+     "per_1000_ref_chars": 22.549931992268593
+    },
+    "recognition_failure": {
+     "count": 2061,
+     "pct_of_edits": 86.23430962343096,
+     "per_1000_ref_chars": 147.54098360655738
+    }
+   },
+   "ya_kaf_confusions": {
+    "U+06AD->U+0643": 10,
+    "U+0643->U+06AD": 4
+   },
+   "inserted_latin_letters": {},
+   "inserted_diacritics": {}
+  },
+  "crnn_joint": {
+   "total_edits": 2409,
+   "ref_chars": 13969,
+   "categories": {
+    "systematic_ya_kaf": {
+     "count": 21,
+     "pct_of_edits": 0.8717310087173101,
+     "per_1000_ref_chars": 1.503328799484573
+    },
+    "orthographic_variation": {
+     "count": 329,
+     "pct_of_edits": 13.657119136571191,
+     "per_1000_ref_chars": 23.552151191924978
+    },
+    "recognition_failure": {
+     "count": 2059,
+     "pct_of_edits": 85.4711498547115,
+     "per_1000_ref_chars": 147.3978094351779
+    }
+   },
+   "ya_kaf_confusions": {
+    "U+06AD->U+0643": 18,
+    "U+0643->U+06AD": 2,
+    "U+06CC->U+064A": 1
+   },
+   "inserted_latin_letters": {},
+   "inserted_diacritics": {
+    "U+064B ARABIC FATHATAN": 1
+   }
+  },
+  "osmanlica": {
+   "total_edits": 6887,
+   "ref_chars": 13969,
+   "categories": {
+    "systematic_ya_kaf": {
+     "count": 12,
+     "pct_of_edits": 0.1742413242340642,
+     "per_1000_ref_chars": 0.8590450282768989
+    },
+    "orthographic_variation": {
+     "count": 1095,
+     "pct_of_edits": 15.899520836358356,
+     "per_1000_ref_chars": 78.38785883026702
+    },
+    "recognition_failure": {
+     "count": 5780,
+     "pct_of_edits": 83.92623783940758,
+     "per_1000_ref_chars": 413.7733552867063
+    }
+   },
+   "ya_kaf_confusions": {
+    "U+06AD->U+0643": 12
+   },
+   "inserted_latin_letters": {},
+   "inserted_diacritics": {}
+  }
+ },
+ "makhzan142": {
+  "base_tied": {
+   "total_edits": 3185,
+   "ref_chars": 6645,
+   "categories": {
+    "systematic_ya_kaf": {
+     "count": 42,
+     "pct_of_edits": 1.3186813186813187,
+     "per_1000_ref_chars": 6.320541760722348
+    },
+    "orthographic_variation": {
+     "count": 1129,
+     "pct_of_edits": 35.44740973312402,
+     "per_1000_ref_chars": 169.90218209179835
+    },
+    "recognition_failure": {
+     "count": 2014,
+     "pct_of_edits": 63.23390894819466,
+     "per_1000_ref_chars": 303.08502633559067
+    }
+   },
+   "ya_kaf_confusions": {
+    "U+0649->U+064A": 24,
+    "U+064A->U+0649": 8,
+    "U+06CC->U+064A": 5,
+    "U+06A9->U+0643": 3,
+    "U+06CC->U+0649": 2
+   },
+   "inserted_latin_letters": {
+    "J": 1,
+    "I": 1,
+    "A": 1
+   },
+   "inserted_diacritics": {
+    "U+064E ARABIC FATHA": 363,
+    "U+0650 ARABIC KASRA": 61,
+    "U+0652 ARABIC SUKUN": 59,
+    "U+064F ARABIC DAMMA": 55,
+    "U+0651 ARABIC SHADDA": 13,
+    "U+064D ARABIC KASRATAN": 5,
+    "U+064C ARABIC DAMMATAN": 4
+   }
+  },
+  "azra1": {
+   "total_edits": 2395,
+   "ref_chars": 6645,
+   "categories": {
+    "systematic_ya_kaf": {
+     "count": 396,
+     "pct_of_edits": 16.534446764091857,
+     "per_1000_ref_chars": 59.59367945823928
+    },
+    "orthographic_variation": {
+     "count": 321,
+     "pct_of_edits": 13.402922755741127,
+     "per_1000_ref_chars": 48.306997742663654
+    },
+    "recognition_failure": {
+     "count": 1678,
+     "pct_of_edits": 70.06263048016702,
+     "per_1000_ref_chars": 252.5206922498119
+    }
+   },
+   "ya_kaf_confusions": {
+    "U+064A->U+06CC": 261,
+    "U+0649->U+06CC": 120,
+    "U+0643->U+06A9": 6,
+    "U+0643->U+06AD": 4,
+    "U+06A9->U+0643": 4,
+    "U+06A9->U+06AD": 1
+   },
+   "inserted_latin_letters": {
+    "j": 1
+   },
+   "inserted_diacritics": {
+    "U+064F ARABIC DAMMA": 1,
+    "U+0651 ARABIC SHADDA": 1
+   }
+  },
+  "azra2_matched": {
+   "total_edits": 2360,
+   "ref_chars": 6645,
+   "categories": {
+    "systematic_ya_kaf": {
+     "count": 71,
+     "pct_of_edits": 3.0084745762711864,
+     "per_1000_ref_chars": 10.684725357411587
+    },
+    "orthographic_variation": {
+     "count": 370,
+     "pct_of_edits": 15.677966101694915,
+     "per_1000_ref_chars": 55.68096313017306
+    },
+    "recognition_failure": {
+     "count": 1919,
+     "pct_of_edits": 81.3135593220339,
+     "per_1000_ref_chars": 288.78856282919486
+    }
+   },
+   "ya_kaf_confusions": {
+    "U+064A->U+0649": 24,
+    "U+0649->U+06CC": 16,
+    "U+0643->U+06AD": 10,
+    "U+06A9->U+0643": 6,
+    "U+06CC->U+064A": 5,
+    "U+064A->U+06CC": 4,
+    "U+0649->U+064A": 3,
+    "U+0643->U+06A9": 2,
+    "U+06CC->U+0649": 1
+   },
+   "inserted_latin_letters": {},
+   "inserted_diacritics": {
+    "U+064B ARABIC FATHATAN": 9,
+    "U+0651 ARABIC SHADDA": 2
+   }
+  },
+  "azra2_scaled": {
+   "total_edits": 2423,
+   "ref_chars": 6645,
+   "categories": {
+    "systematic_ya_kaf": {
+     "count": 76,
+     "pct_of_edits": 3.136607511349567,
+     "per_1000_ref_chars": 11.43717080511663
+    },
+    "orthographic_variation": {
+     "count": 352,
+     "pct_of_edits": 14.527445315724309,
+     "per_1000_ref_chars": 52.972159518434914
+    },
+    "recognition_failure": {
+     "count": 1995,
+     "pct_of_edits": 82.33594717292613,
+     "per_1000_ref_chars": 300.2257336343115
+    }
+   },
+   "ya_kaf_confusions": {
+    "U+064A->U+0649": 26,
+    "U+0643->U+06AD": 13,
+    "U+0649->U+06CC": 11,
+    "U+0649->U+064A": 9,
+    "U+064A->U+06CC": 5,
+    "U+06A9->U+0643": 3,
+    "U+06CC->U+064A": 3,
+    "U+0643->U+06A9": 3,
+    "U+06CC->U+0649": 2,
+    "U+06A9->U+06AD": 1
+   },
+   "inserted_latin_letters": {},
+   "inserted_diacritics": {
+    "U+064B ARABIC FATHATAN": 5,
+    "U+0651 ARABIC SHADDA": 1
+   }
+  },
+  "azra1_continued": {
+   "total_edits": 2094,
+   "ref_chars": 6645,
+   "categories": {
+    "systematic_ya_kaf": {
+     "count": 69,
+     "pct_of_edits": 3.2951289398280803,
+     "per_1000_ref_chars": 10.383747178329571
+    },
+    "orthographic_variation": {
+     "count": 326,
+     "pct_of_edits": 15.56829035339064,
+     "per_1000_ref_chars": 49.0594431903687
+    },
+    "recognition_failure": {
+     "count": 1699,
+     "pct_of_edits": 81.13658070678127,
+     "per_1000_ref_chars": 255.68096313017307
+    }
+   },
+   "ya_kaf_confusions": {
+    "U+064A->U+0649": 18,
+    "U+064A->U+06CC": 12,
+    "U+0643->U+06AD": 11,
+    "U+0649->U+064A": 7,
+    "U+06A9->U+0643": 6,
+    "U+0649->U+06CC": 5,
+    "U+06CC->U+0649": 4,
+    "U+0643->U+06A9": 3,
+    "U+06CC->U+064A": 3
+   },
+   "inserted_latin_letters": {},
+   "inserted_diacritics": {
+    "U+064B ARABIC FATHATAN": 3
+   }
+  },
+  "azra_joint": {
+   "total_edits": 2058,
+   "ref_chars": 6645,
+   "categories": {
+    "systematic_ya_kaf": {
+     "count": 69,
+     "pct_of_edits": 3.3527696793002915,
+     "per_1000_ref_chars": 10.383747178329571
+    },
+    "orthographic_variation": {
+     "count": 337,
+     "pct_of_edits": 16.375121477162292,
+     "per_1000_ref_chars": 50.714823175319786
+    },
+    "recognition_failure": {
+     "count": 1652,
+     "pct_of_edits": 80.27210884353741,
+     "per_1000_ref_chars": 248.60797592174566
+    }
+   },
+   "ya_kaf_confusions": {
+    "U+064A->U+0649": 16,
+    "U+064A->U+06CC": 13,
+    "U+0643->U+06AD": 10,
+    "U+0649->U+06CC": 7,
+    "U+0649->U+064A": 5,
+    "U+06CC->U+064A": 5,
+    "U+06A9->U+0643": 5,
+    "U+06CC->U+0649": 4,
+    "U+0643->U+06A9": 3,
+    "U+06A9->U+06AD": 1
+   },
+   "inserted_latin_letters": {
+    "F": 1
+   },
+   "inserted_diacritics": {
+    "U+064B ARABIC FATHATAN": 5,
+    "U+0651 ARABIC SHADDA": 2
+   }
+  },
+  "crnn_curated": {
+   "total_edits": 4610,
+   "ref_chars": 6645,
+   "categories": {
+    "systematic_ya_kaf": {
+     "count": 98,
+     "pct_of_edits": 2.125813449023861,
+     "per_1000_ref_chars": 14.747930775018812
+    },
+    "orthographic_variation": {
+     "count": 428,
+     "pct_of_edits": 9.28416485900217,
+     "per_1000_ref_chars": 64.40933032355154
+    },
+    "recognition_failure": {
+     "count": 4084,
+     "pct_of_edits": 88.59002169197397,
+     "per_1000_ref_chars": 614.5974416854777
+    }
+   },
+   "ya_kaf_confusions": {
+    "U+064A->U+06CC": 71,
+    "U+0649->U+06CC": 22,
+    "U+06A9->U+0643": 5
+   },
+   "inserted_latin_letters": {},
+   "inserted_diacritics": {}
+  },
+  "crnn_joint": {
+   "total_edits": 3042,
+   "ref_chars": 6645,
+   "categories": {
+    "systematic_ya_kaf": {
+     "count": 30,
+     "pct_of_edits": 0.9861932938856016,
+     "per_1000_ref_chars": 4.514672686230249
+    },
+    "orthographic_variation": {
+     "count": 323,
+     "pct_of_edits": 10.61801446416831,
+     "per_1000_ref_chars": 48.60797592174568
+    },
+    "recognition_failure": {
+     "count": 2689,
+     "pct_of_edits": 88.39579224194608,
+     "per_1000_ref_chars": 404.66516177577125
+    }
+   },
+   "ya_kaf_confusions": {
+    "U+064A->U+0649": 12,
+    "U+06A9->U+0643": 5,
+    "U+0643->U+06AD": 4,
+    "U+06CC->U+064A": 4,
+    "U+06CC->U+0649": 4,
+    "U+0649->U+064A": 1
+   },
+   "inserted_latin_letters": {},
+   "inserted_diacritics": {
+    "U+064B ARABIC FATHATAN": 1
+   }
+  },
+  "osmanlica": {
+   "total_edits": 3409,
+   "ref_chars": 6645,
+   "categories": {
+    "systematic_ya_kaf": {
+     "count": 234,
+     "pct_of_edits": 6.864183044881197,
+     "per_1000_ref_chars": 35.214446952595935
+    },
+    "orthographic_variation": {
+     "count": 669,
+     "pct_of_edits": 19.624523320621883,
+     "per_1000_ref_chars": 100.67720090293454
+    },
+    "recognition_failure": {
+     "count": 2506,
+     "pct_of_edits": 73.51129363449692,
+     "per_1000_ref_chars": 377.1256583897667
+    }
+   },
+   "ya_kaf_confusions": {
+    "U+064A->U+06CC": 158,
+    "U+0649->U+06CC": 72,
+    "U+06A9->U+0643": 4
+   },
+   "inserted_latin_letters": {},
+   "inserted_diacritics": {}
+  }
+ }
+}

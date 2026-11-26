@@ -1,0 +1,7 @@
+{
+  "source_report": "revision1/revision-segmentation/nihai_sonuçlar.md (2026-09-16)",
+  "oversegmented_gt_lines": 275,
+  "undersegmenting_pred_boxes": 258,
+  "tp_iou75": 118,
+  "note": "AHDoc predicted boxes for these 20 pages were not archived; per-page counts and the over/under-segmentation counts are taken from the original audit report."
+}

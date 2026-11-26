@@ -1,0 +1,10 @@
+{
+  "counts": {
+    "candidate_crops": 112714
+  },
+  "provenance": {
+    "candidate_crops": "UNVERIFIED: figure reported in the previous manuscript for the full AHDoc run over the YOK pages; the original pipeline log was not found on disk (the two surviving failure logs list 179,053 rejected crop names from two different runs). See OPEN_QUESTIONS.md.",
+    "retained_pairs": "computed in master_evaluation_suite.py as the number of released bootstrapped image/text pairs (train + val + test directory listings, provenance_overlap.json)",
+    "rejected_crops": "computed as candidate_crops - retained_pairs"
+  }
+}

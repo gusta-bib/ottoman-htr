@@ -1,0 +1,40 @@
+[
+  {
+    "epoch": 0.5,
+    "global_step": 721,
+    "riqa157": {
+      "n": 157,
+      "corpus_raw_cer": 0.40045815734841433,
+      "corpus_norm_cer": 0.3395468884427875,
+      "mean_chrf": 32.83738853503184,
+      "elapsed_sec": 388.5
+    },
+    "makhzan142": {
+      "n": 142,
+      "corpus_raw_cer": 0.3197893152746426,
+      "corpus_norm_cer": 0.29655592807071013,
+      "mean_chrf": 39.39246478873239,
+      "elapsed_sec": 206.4
+    },
+    "elapsed_min": 111.37
+  },
+  {
+    "epoch": 1,
+    "global_step": 1442,
+    "riqa157": {
+      "n": 157,
+      "corpus_raw_cer": 0.32572123988832413,
+      "corpus_norm_cer": 0.2662747347289934,
+      "mean_chrf": 32.939044585987254,
+      "elapsed_sec": 370.8
+    },
+    "makhzan142": {
+      "n": 142,
+      "corpus_raw_cer": 0.31512415349887135,
+      "corpus_norm_cer": 0.29213654373666564,
+      "mean_chrf": 39.54781690140845,
+      "elapsed_sec": 211.5
+    },
+    "elapsed_min": 219.36
+  }
+]

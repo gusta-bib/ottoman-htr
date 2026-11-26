@@ -1,0 +1,44 @@
+{
+  "crnn_curated": {
+    "params": 8743110,
+    "vocab_size": 70,
+    "epochs": 40,
+    "riqa157": {
+      "corpus_raw_cer": 0.17109313479848234,
+      "corpus_norm_cer": 0.16869802122168054,
+      "mean_chrf": 54.46210191082802
+    },
+    "makhzan142": {
+      "corpus_raw_cer": 0.6937547027840482,
+      "corpus_norm_cer": 0.6647363608655897,
+      "mean_chrf": 8.21556338028169
+    }
+  },
+  "crnn_joint": {
+    "params": 8787228,
+    "vocab_size": 156,
+    "epochs": 15,
+    "riqa157": {
+      "corpus_raw_cer": 0.17245328942658744,
+      "corpus_norm_cer": 0.16948666475480356,
+      "mean_chrf": 54.021974522292986
+    },
+    "makhzan142": {
+      "corpus_raw_cer": 0.45778781038374716,
+      "corpus_norm_cer": 0.4459006400487656,
+      "mean_chrf": 21.00380281690141
+    }
+  },
+  "trocr_zeroshot": {
+    "riqa157": {
+      "corpus_raw_cer": 0.9838213186341184,
+      "corpus_norm_cer": 0.982721537137941,
+      "mean_chrf": 1.004904458598726
+    },
+    "makhzan142": {
+      "corpus_raw_cer": 0.9583145221971408,
+      "corpus_norm_cer": 0.9573300822919841,
+      "mean_chrf": 1.7760563380281689
+    }
+  }
+}

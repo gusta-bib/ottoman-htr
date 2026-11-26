@@ -1,0 +1,75 @@
+{
+  "riqa": {
+    "all_curated_lines": 1575,
+    "train_lines": 1418,
+    "test_lines": 157,
+    "test_lines_missing_from_source_pool": 0,
+    "test_doc_images": 66,
+    "train_doc_images": 85,
+    "test_doc_images_shared_with_train": 66,
+    "test_doc_images_unique_to_test": 0,
+    "test_lines_from_shared_doc_images": 157,
+    "test_lines_from_unshared_doc_images": 0,
+    "riqa112_lines": 112,
+    "riqa112_doc_images": 54,
+    "max_lines_per_test_doc_image": 7,
+    "writer_level_overlap": "not computable: no scribe/writer identifier exists in the Osmanlica.com export",
+    "volume_level_overlap": "not computable: the export identifies document images by UUID only; no volume/register identifier"
+  },
+  "yok": {
+    "azra1_pages": {
+      "train": 2000,
+      "val": 158,
+      "test": 159
+    },
+    "azra1_theses": {
+      "train": 18,
+      "val": 18,
+      "test": 17
+    },
+    "bootstrap_lines": {
+      "train": 23071,
+      "val": 1281,
+      "test": 1281
+    },
+    "bootstrap_pages": {
+      "train": 1874,
+      "val": 774,
+      "test": 783
+    },
+    "bootstrap_unique_pages_all_splits": 1891,
+    "bootstrap_theses_all_splits": 18,
+    "azra1_train_pages_reused_in_bootstrap_train": 1615,
+    "azra1_train_pages_reused_in_any_bootstrap_split": 1630,
+    "bootstrap_val_pages_seen_by_azra1_training": 664,
+    "bootstrap_test_pages_seen_by_azra1_training": 675,
+    "bootstrap_val_lines_on_azra1_training_pages": 1098,
+    "bootstrap_test_lines_on_azra1_training_pages": 1102,
+    "bootstrap_pages_not_in_any_azra1_split": 0,
+    "bootstrap_internal_page_overlap": {
+      "train_val": 765,
+      "train_test": 774,
+      "val_test": 450
+    },
+    "note": "Azra 1 page splits = clean_dataset/page_level_data_set_2317_pages_for_fine-tuning_train_test_val; bootstrapped line splits = ground_truth_line_based_dataset-arabic (directory listings at audit time)."
+  },
+  "makhzan": {
+    "lines": 142,
+    "manuscripts": 25,
+    "pages": 105,
+    "max_lines_per_page": 8,
+    "lines_by_alto_lang": {
+      "ota": 142
+    },
+    "lines_by_alto_script": {
+      "taliq": 10,
+      "naskh": 127,
+      "naskh_shikaste_mixed": 1,
+      "riqa": 1,
+      "divani": 3
+    },
+    "transcribers": {
+      "Jonathan Parkes Allen": 142
+    }
+  }
+}

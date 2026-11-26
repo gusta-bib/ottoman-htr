@@ -1,0 +1,636 @@
+{
+  "azra1": {
+    "files": [
+      "azra1_checkpoint-1070_trainer_state.json",
+      "azra1_checkpoint-1070_adapter_config.json"
+    ],
+    "training_args": {
+      "per_device_train_batch_size": 1,
+      "gradient_accumulation_steps": 16,
+      "learning_rate": 1e-05,
+      "lr_scheduler_type": "cosine",
+      "warmup_ratio": 0.1,
+      "weight_decay": 0.0,
+      "num_train_epochs": 5,
+      "max_steps": -1,
+      "optim": "paged_adamw_8bit",
+      "bf16": true,
+      "tf32": true,
+      "gradient_checkpointing": false,
+      "seed": 42,
+      "eval_strategy": "steps",
+      "eval_steps": 200,
+      "save_steps": 200,
+      "metric_for_best_model": "eval_loss",
+      "load_best_model_at_end": true,
+      "max_grad_norm": 0.5,
+      "_n_gpu": 1,
+      "adam_beta1": 0.9,
+      "adam_beta2": 0.999,
+      "adam_epsilon": 1e-08
+    },
+    "trainer_state": {
+      "global_step": 1070,
+      "max_steps": 1070,
+      "epoch": 5.0,
+      "num_train_epochs": 5,
+      "train_batch_size": 1,
+      "best_metric": 2.265399694442749,
+      "best_checkpoint_step": 1070,
+      "early_stopping": {
+        "early_stopping_patience": 3,
+        "early_stopping_threshold": 0.0
+      },
+      "max_logged_lr": 9.99989357451685e-06,
+      "eval_history": [
+        {
+          "step": 200,
+          "eval_loss": 2.8305492401123047,
+          "eval_runtime": 110.5132,
+          "eval_samples_per_second": 1.43,
+          "eval_steps_per_second": 0.715
+        },
+        {
+          "step": 400,
+          "eval_loss": 2.5072433948516846,
+          "eval_runtime": 28.5696,
+          "eval_samples_per_second": 5.53,
+          "eval_steps_per_second": 2.765
+        },
+        {
+          "step": 600,
+          "eval_loss": 2.3521552085876465,
+          "eval_runtime": 28.6963,
+          "eval_samples_per_second": 5.506,
+          "eval_steps_per_second": 2.753
+        },
+        {
+          "step": 800,
+          "eval_loss": 2.2822721004486084,
+          "eval_runtime": 28.5383,
+          "eval_samples_per_second": 5.536,
+          "eval_steps_per_second": 2.768
+        },
+        {
+          "step": 1000,
+          "eval_loss": 2.265484571456909,
+          "eval_runtime": 28.5744,
+          "eval_samples_per_second": 5.529,
+          "eval_steps_per_second": 2.765
+        },
+        {
+          "step": 1070,
+          "eval_loss": 2.265399694442749,
+          "eval_runtime": 28.6266,
+          "eval_samples_per_second": 5.519,
+          "eval_steps_per_second": 2.76
+        }
+      ]
+    },
+    "lora": {
+      "r": 16,
+      "lora_alpha": 32,
+      "lora_dropout": 0.05,
+      "target_modules": [
+        "v_proj",
+        "up_proj",
+        "qkv",
+        "o_proj",
+        "k_proj",
+        "fc1",
+        "gate_proj",
+        "q_proj",
+        "down_proj",
+        "fc2"
+      ],
+      "base_model_name_or_path": "sherif1313/Arabic-English-handwritten-OCR-v3"
+    },
+    "adapter_params": 39774208,
+    "train_data": "1,418 curated Osmanlica.com lines + 2,000 YOK page image/text pairs",
+    "source": "checkpoint files"
+  },
+  "azra2_scaled": {
+    "files": [
+      "azra2_scaled_checkpoint-3750_trainer_state.json",
+      "azra2_scaled_checkpoint-3750_adapter_config.json"
+    ],
+    "training_args": {
+      "per_device_train_batch_size": 14,
+      "gradient_accumulation_steps": 2,
+      "learning_rate": 3e-05,
+      "lr_scheduler_type": "cosine",
+      "warmup_ratio": 0.05,
+      "weight_decay": 0.0,
+      "num_train_epochs": 5,
+      "max_steps": -1,
+      "optim": "adamw_torch",
+      "bf16": true,
+      "tf32": true,
+      "gradient_checkpointing": false,
+      "seed": 42,
+      "eval_strategy": "steps",
+      "eval_steps": 125,
+      "save_steps": 125,
+      "metric_for_best_model": "eval_cer",
+      "load_best_model_at_end": true,
+      "max_grad_norm": 1.0,
+      "_n_gpu": 1,
+      "adam_beta1": 0.9,
+      "adam_beta2": 0.999,
+      "adam_epsilon": 1e-08
+    },
+    "trainer_state": {
+      "global_step": 3750,
+      "max_steps": 4120,
+      "epoch": 4.550970873786408,
+      "num_train_epochs": 5,
+      "train_batch_size": 14,
+      "best_metric": 0.1790042766241353,
+      "best_checkpoint_step": 3125,
+      "early_stopping": {
+        "early_stopping_patience": 5,
+        "early_stopping_threshold": 0.0
+      },
+      "max_logged_lr": 2.99984344864828e-05,
+      "eval_history": [
+        {
+          "step": 125,
+          "eval_cer": 0.3531620907188318,
+          "eval_loss": 1.8440940380096436,
+          "eval_runtime": 56.3467,
+          "eval_samples_per_second": 22.734,
+          "eval_steps_per_second": 1.438,
+          "eval_wer": 0.8084953768634962
+        },
+        {
+          "step": 250,
+          "eval_cer": 0.274193721315069,
+          "eval_loss": 1.303245186805725,
+          "eval_runtime": 54.851,
+          "eval_samples_per_second": 23.354,
+          "eval_steps_per_second": 1.477,
+          "eval_wer": 0.671191670666823
+        },
+        {
+          "step": 375,
+          "eval_cer": 0.24486890960891625,
+          "eval_loss": 1.1235090494155884,
+          "eval_runtime": 54.5711,
+          "eval_samples_per_second": 23.474,
+          "eval_steps_per_second": 1.484,
+          "eval_wer": 0.6165014233802466
+        },
+        {
+          "step": 500,
+          "eval_cer": 0.23325026142138364,
+          "eval_loss": 1.03061842918396,
+          "eval_runtime": 55.1803,
+          "eval_samples_per_second": 23.215,
+          "eval_steps_per_second": 1.468,
+          "eval_wer": 0.5803775999143298
+        },
+        {
+          "step": 625,
+          "eval_cer": 0.22396960721360493,
+          "eval_loss": 0.9789525270462036,
+          "eval_runtime": 55.463,
+          "eval_samples_per_second": 23.096,
+          "eval_steps_per_second": 1.46,
+          "eval_wer": 0.5658704975518523
+        },
+        {
+          "step": 750,
+          "eval_cer": 0.21524389798459093,
+          "eval_loss": 0.9276215434074402,
+          "eval_runtime": 55.141,
+          "eval_samples_per_second": 23.231,
+          "eval_steps_per_second": 1.469,
+          "eval_wer": 0.5491355027403019
+        },
+        {
+          "step": 875,
+          "eval_cer": 0.2087680794441316,
+          "eval_loss": 0.8943154811859131,
+          "eval_runtime": 55.0174,
+          "eval_samples_per_second": 23.284,
+          "eval_steps_per_second": 1.472,
+          "eval_wer": 0.5297879837563307
+        },
+        {
+          "step": 1000,
+          "eval_cer": 0.2067018892761698,
+          "eval_loss": 0.8716891407966614,
+          "eval_runtime": 55.1579,
+          "eval_samples_per_second": 23.224,
+          "eval_steps_per_second": 1.469,
+          "eval_wer": 0.5256481783720556
+        },
+        {
+          "step": 1125,
+          "eval_cer": 0.2012830023919946,
+          "eval_loss": 0.8479525446891785,
+          "eval_runtime": 54.8933,
+          "eval_samples_per_second": 23.336,
+          "eval_steps_per_second": 1.476,
+          "eval_wer": 0.5141289385187966
+        },
+        {
+          "step": 1250,
+          "eval_cer": 0.19714111929216852,
+          "eval_loss": 0.8273313045501709,
+          "eval_runtime": 55.186,
+          "eval_samples_per_second": 23.212,
+          "eval_steps_per_second": 1.468,
+          "eval_wer": 0.5103607961244573
+        },
+        {
+          "step": 1375,
+          "eval_cer": 0.19759291756454955,
+          "eval_loss": 0.8162587285041809,
+          "eval_runtime": 55.427,
+          "eval_samples_per_second": 23.111,
+          "eval_steps_per_second": 1.461,
+          "eval_wer": 0.5077573886722152
+        },
+        {
+          "step": 1500,
+          "eval_cer": 0.19610421473522488,
+          "eval_loss": 0.8016365170478821,
+          "eval_runtime": 55.8114,
+          "eval_samples_per_second": 22.952,
+          "eval_steps_per_second": 1.451,
+          "eval_wer": 0.49983369485828305
+        },
+        {
+          "step": 1625,
+          "eval_cer": 0.19164861335131925,
+          "eval_loss": 0.7837116122245789,
+          "eval_runtime": 55.2771,
+          "eval_samples_per_second": 23.174,
+          "eval_steps_per_second": 1.465,
+          "eval_wer": 0.49646508013625534
+        },
+        {
+          "step": 1750,
+          "eval_cer": 0.18949477266374665,
+          "eval_loss": 0.7806503176689148,
+          "eval_runtime": 55.1867,
+          "eval_samples_per_second": 23.212,
+          "eval_steps_per_second": 1.468,
+          "eval_wer": 0.49367836799988635
+        },
+        {
+          "step": 1875,
+          "eval_cer": 0.18756972548565468,
+          "eval_loss": 0.7710709571838379,
+          "eval_runtime": 55.7728,
+          "eval_samples_per_second": 22.968,
+          "eval_steps_per_second": 1.452,
+          "eval_wer": 0.48901571127146504
+        },
+        {
+          "step": 2000,
+          "eval_cer": 0.1882201142226158,
+          "eval_loss": 0.7662985324859619,
+          "eval_runtime": 55.1463,
+          "eval_samples_per_second": 23.229,
+          "eval_steps_per_second": 1.469,
+          "eval_wer": 0.4908966083021861
+        },
+        {
+          "step": 2125,
+          "eval_cer": 0.18644310704661254,
+          "eval_loss": 0.7548470497131348,
+          "eval_runtime": 55.2651,
+          "eval_samples_per_second": 23.179,
+          "eval_steps_per_second": 1.466,
+          "eval_wer": 0.48677949650609703
+        },
+        {
+          "step": 2250,
+          "eval_cer": 0.1832835682709246,
+          "eval_loss": 0.7431241273880005,
+          "eval_runtime": 55.3283,
+          "eval_samples_per_second": 23.153,
+          "eval_steps_per_second": 1.464,
+          "eval_wer": 0.47609583951122286
+        },
+        {
+          "step": 2375,
+          "eval_cer": 0.18266555330128922,
+          "eval_loss": 0.7413767576217651,
+          "eval_runtime": 55.1866,
+          "eval_samples_per_second": 23.212,
+          "eval_steps_per_second": 1.468,
+          "eval_wer": 0.4737833939320904
+        },
+        {
+          "step": 2500,
+          "eval_cer": 0.18250043109619343,
+          "eval_loss": 0.743404746055603,
+          "eval_runtime": 55.6261,
+          "eval_samples_per_second": 23.029,
+          "eval_steps_per_second": 1.456,
+          "eval_wer": 0.47634179823409994
+        },
+        {
+          "step": 2625,
+          "eval_cer": 0.1820932929670768,
+          "eval_loss": 0.7418142557144165,
+          "eval_runtime": 55.4844,
+          "eval_samples_per_second": 23.088,
+          "eval_steps_per_second": 1.46,
+          "eval_wer": 0.4752552676374151
+        },
+        {
+          "step": 2750,
+          "eval_cer": 0.18121154932054157,
+          "eval_loss": 0.7370615005493164,
+          "eval_runtime": 55.7182,
+          "eval_samples_per_second": 22.991,
+          "eval_steps_per_second": 1.454,
+          "eval_wer": 0.4721929772946888
+        },
+        {
+          "step": 2875,
+          "eval_cer": 0.18075931783107388,
+          "eval_loss": 0.7346355319023132,
+          "eval_runtime": 54.9694,
+          "eval_samples_per_second": 23.304,
+          "eval_steps_per_second": 1.474,
+          "eval_wer": 0.4719959955573364
+        },
+        {
+          "step": 3000,
+          "eval_cer": 0.18046574095051732,
+          "eval_loss": 0.7306697368621826,
+          "eval_runtime": 55.123,
+          "eval_samples_per_second": 23.239,
+          "eval_steps_per_second": 1.469,
+          "eval_wer": 0.4709409289256168
+        },
+        {
+          "step": 3125,
+          "eval_cer": 0.1790042766241353,
+          "eval_loss": 0.7279742360115051,
+          "eval_runtime": 55.2331,
+          "eval_samples_per_second": 23.193,
+          "eval_steps_per_second": 1.467,
+          "eval_wer": 0.4702863088634548
+        },
+        {
+          "step": 3250,
+          "eval_cer": 0.17956866238163957,
+          "eval_loss": 0.7240450382232666,
+          "eval_runtime": 54.8968,
+          "eval_samples_per_second": 23.335,
+          "eval_steps_per_second": 1.475,
+          "eval_wer": 0.46945846224995463
+        },
+        {
+          "step": 3375,
+          "eval_cer": 0.1802748774360212,
+          "eval_loss": 0.7350366115570068,
+          "eval_runtime": 55.282,
+          "eval_samples_per_second": 23.172,
+          "eval_steps_per_second": 1.465,
+          "eval_wer": 0.469730701614401
+        },
+        {
+          "step": 3500,
+          "eval_cer": 0.18027664742303665,
+          "eval_loss": 0.7352817058563232,
+          "eval_runtime": 55.0985,
+          "eval_samples_per_second": 23.249,
+          "eval_steps_per_second": 1.47,
+          "eval_wer": 0.46876967908118766
+        },
+        {
+          "step": 3625,
+          "eval_cer": 0.18043943318739455,
+          "eval_loss": 0.7365448474884033,
+          "eval_runtime": 55.6014,
+          "eval_samples_per_second": 23.039,
+          "eval_steps_per_second": 1.457,
+          "eval_wer": 0.46917416207402013
+        },
+        {
+          "step": 3750,
+          "eval_cer": 0.1804239837285064,
+          "eval_loss": 0.7345698475837708,
+          "eval_runtime": 55.3922,
+          "eval_samples_per_second": 23.126,
+          "eval_steps_per_second": 1.462,
+          "eval_wer": 0.46871557687130533
+        }
+      ]
+    },
+    "lora": {
+      "r": 32,
+      "lora_alpha": 64,
+      "lora_dropout": 0.05,
+      "target_modules": [
+        "up_proj",
+        "proj",
+        "fc2",
+        "fc1",
+        "o_proj",
+        "v_proj",
+        "gate_proj",
+        "qkv",
+        "q_proj",
+        "down_proj",
+        "k_proj"
+      ],
+      "base_model_name_or_path": "sherif1313/Arabic-English-handwritten-OCR-v3"
+    },
+    "adapter_params": 82248448,
+    "train_data": "bootstrapped YOK lines (train split)",
+    "source": "checkpoint files"
+  },
+  "azra2_matched": {
+    "files": [],
+    "source": "NO checkpoint/log on disk; values below are the configuration stated in the previous manuscript and repository and could not be verified (OPEN_QUESTIONS.md)",
+    "stated": {
+      "per_device_train_batch_size": 1,
+      "gradient_accumulation_steps": 16,
+      "learning_rate": 1e-05,
+      "num_train_epochs": 3,
+      "global_step": 4326,
+      "lora_r": 16,
+      "lora_alpha": 32
+    }
+  },
+  "azra1_continued": {
+    "files": [
+      "azra1_continued_history.json",
+      "azra1_continued_epoch1_adapter_config.json"
+    ],
+    "run": {
+      "per_device_train_batch_size": 2,
+      "gradient_accumulation_steps": 8,
+      "learning_rate": 5e-06,
+      "num_train_epochs": 1,
+      "optimizer": "torch.optim.AdamW",
+      "weight_decay": 0.01,
+      "max_grad_norm": 1.0,
+      "warmup_ratio": 0.05,
+      "lr_scheduler": "cosine (get_cosine_schedule_with_warmup)",
+      "precision": "bf16 autocast",
+      "gradient_checkpointing": false,
+      "seed": 42,
+      "stopping_rule": "fixed 1 epoch (no early stopping)",
+      "train_set": "bootstrap_train"
+    },
+    "history_final": {
+      "epoch": 1,
+      "global_step": 1442,
+      "riqa157": {
+        "n": 157,
+        "corpus_raw_cer": 0.32572123988832413,
+        "corpus_norm_cer": 0.2662747347289934,
+        "mean_chrf": 32.939044585987254,
+        "elapsed_sec": 370.8
+      },
+      "makhzan142": {
+        "n": 142,
+        "corpus_raw_cer": 0.31512415349887135,
+        "corpus_norm_cer": 0.29213654373666564,
+        "mean_chrf": 39.54781690140845,
+        "elapsed_sec": 211.5
+      },
+      "elapsed_min": 219.36
+    },
+    "adapter_params": 39774208,
+    "lora": {
+      "r": 16,
+      "lora_alpha": 32,
+      "lora_dropout": 0.05,
+      "target_modules": [
+        "q_proj",
+        "k_proj",
+        "gate_proj",
+        "o_proj",
+        "v_proj",
+        "fc1",
+        "up_proj",
+        "qkv",
+        "fc2",
+        "down_proj"
+      ]
+    },
+    "source": "training_and_evaluation/training/train_eval_azra_continued_and_joint.py (executed version) launched with --epochs_cont 1 --epochs_joint 1 --batch_size 2 --grad_accum 8; global steps from history JSON"
+  },
+  "azra_joint": {
+    "files": [
+      "azra_joint_history.json",
+      "azra_joint_epoch1_adapter_config.json"
+    ],
+    "run": {
+      "per_device_train_batch_size": 2,
+      "gradient_accumulation_steps": 8,
+      "learning_rate": 1e-05,
+      "num_train_epochs": 1,
+      "optimizer": "torch.optim.AdamW",
+      "weight_decay": 0.01,
+      "max_grad_norm": 1.0,
+      "warmup_ratio": 0.05,
+      "lr_scheduler": "cosine (get_cosine_schedule_with_warmup)",
+      "precision": "bf16 autocast",
+      "gradient_checkpointing": false,
+      "seed": 42,
+      "stopping_rule": "fixed 1 epoch (no early stopping)",
+      "train_set": "curated_train+bootstrap_train"
+    },
+    "history_final": {
+      "epoch": 1,
+      "global_step": 1531,
+      "riqa157": {
+        "n": 157,
+        "corpus_raw_cer": 0.3642350919894051,
+        "corpus_norm_cer": 0.3264267278462862,
+        "mean_chrf": 35.03025477707006,
+        "elapsed_sec": 428.5
+      },
+      "makhzan142": {
+        "n": 142,
+        "corpus_raw_cer": 0.309706546275395,
+        "corpus_norm_cer": 0.28680280402316366,
+        "mean_chrf": 40.25133802816901,
+        "elapsed_sec": 213.0
+      },
+      "elapsed_min": 255.56
+    },
+    "adapter_params": 39774208,
+    "lora": {
+      "r": 16,
+      "lora_alpha": 32,
+      "lora_dropout": 0.05,
+      "target_modules": [
+        "v_proj",
+        "fc1",
+        "k_proj",
+        "qkv",
+        "fc2",
+        "o_proj",
+        "down_proj",
+        "up_proj",
+        "gate_proj",
+        "q_proj"
+      ]
+    },
+    "source": "training_and_evaluation/training/train_eval_azra_continued_and_joint.py (executed version) launched with --epochs_cont 1 --epochs_joint 1 --batch_size 2 --grad_accum 8; global steps from history JSON"
+  },
+  "crnn_curated": {
+    "files": [
+      "crnn_and_trocr_zeroshot_summary.json"
+    ],
+    "run": {
+      "params": 8743110,
+      "vocab_size_incl_blank": 70,
+      "epochs": 40,
+      "batch_size": 32,
+      "learning_rate": 0.001,
+      "optimizer": "AdamW (weight_decay=1e-4)",
+      "lr_scheduler": "CosineAnnealingLR (T_max=epochs, stepped per epoch)",
+      "max_grad_norm": 5.0,
+      "precision": "bf16 autocast",
+      "input_height_px": 64,
+      "max_width_px": 1024,
+      "seed": 42,
+      "stopping_rule": "fixed number of epochs; final weights evaluated (no validation-based selection)",
+      "architecture": "7 conv layers (BatchNorm+ReLU, 4 max-pool) + 2-layer BiLSTM (256 hidden/direction, dropout 0.2) + linear CTC head; horizontal flip for right-to-left reading",
+      "initialisation": "random (trained from scratch, no pre-training)"
+    },
+    "source": "run_crnn_baselines.py (executed version) + crnn_and_trocr_zeroshot_summary.json"
+  },
+  "crnn_joint": {
+    "files": [
+      "crnn_and_trocr_zeroshot_summary.json"
+    ],
+    "run": {
+      "params": 8787228,
+      "vocab_size_incl_blank": 156,
+      "epochs": 15,
+      "batch_size": 64,
+      "learning_rate": 0.001,
+      "optimizer": "AdamW (weight_decay=1e-4)",
+      "lr_scheduler": "CosineAnnealingLR (T_max=epochs, stepped per epoch)",
+      "max_grad_norm": 5.0,
+      "precision": "bf16 autocast",
+      "input_height_px": 64,
+      "max_width_px": 1024,
+      "seed": 42,
+      "stopping_rule": "fixed number of epochs; final weights evaluated (no validation-based selection)",
+      "architecture": "7 conv layers (BatchNorm+ReLU, 4 max-pool) + 2-layer BiLSTM (256 hidden/direction, dropout 0.2) + linear CTC head; horizontal flip for right-to-left reading",
+      "initialisation": "random (trained from scratch, no pre-training)"
+    },
+    "source": "run_crnn_baselines.py (executed version) + crnn_and_trocr_zeroshot_summary.json"
+  },
+  "_step_checks": {
+    "formula": "ceil(ceil(N / per_device_bs) / grad_accum) * epochs",
+    "azra1_continued_expected_steps_for_N_23071": 1442,
+    "azra_joint_expected_steps_for_N_24489": 1531,
+    "azra2_matched_expected_steps_for_N_23071": 4326
+  }
+}
