@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Executed training-and-evaluation script of the Azra 1 -> Continued and Azra Joint regimes (NVIDIA GB10, bf16).
+Executed training-and-evaluation script of the Azra 1 -> Continued and Azra Joint regimes (single GPU, bf16).
 Launched with: --mode both|joint --epochs_cont 1 --epochs_joint 1 --batch_size 2 --grad_accum 8
 (effective batch 16; see training_logs/training_configurations.json).
 
@@ -281,7 +281,7 @@ def train_loop(model, processor, train_samples, lr, epochs, batch_size, grad_acc
     torch.manual_seed(seed)
     torch.cuda.manual_seed_all(seed)
 
-    # Disable gradient checkpointing for ~35% faster throughput on GB10 (uses ~14-16GB of 40GB free)
+    # Disable gradient checkpointing for ~35% faster throughput on the training GPU (uses ~14-16GB of 40GB free)
     model.config.use_cache = False
 
     ds = HTRLineDataset(train_samples)

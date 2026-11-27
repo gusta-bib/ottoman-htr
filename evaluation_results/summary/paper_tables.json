@@ -236,7 +236,8 @@
    "LR (schedule)",
    "Batch × accum. = effective",
    "Epochs / steps; stopping rule",
-   "Source"
+   "Source",
+   "Instruction prompt"
   ],
   "rows": [
    [
@@ -246,16 +247,18 @@
     "1e-5 cosine",
     "1 × 16 = 16",
     "5 / 1,070; best eval loss (= last)",
-    "checkpoint logs"
+    "checkpoint logs",
+    "vlm_instruction_prompt_two_sentence.txt"
    ],
    [
     "Azra 2-matched",
-    "23,071 bootstrapped lines",
-    "r = 16, α = 32",
+    "22,068 bootstrapped lines",
+    "r = 16, α = 32 (39,774,208)",
     "1e-5 cosine",
     "1 × 16 = 16",
-    "3 / 4,326; fixed",
-    "stated config.; no log on disk"
+    "5 / 6,900; best eval loss",
+    "training log + executed script",
+    "vlm_instruction_prompt.txt"
    ],
    [
     "Azra 2-scaled",
@@ -264,7 +267,8 @@
     "3e-5 cosine",
     "14 × 2 = 28",
     "4.55 / 3,750; early stop (patience 5), best 3,125",
-    "checkpoint logs"
+    "checkpoint logs",
+    "vlm_instruction_prompt_two_sentence.txt"
    ],
    [
     "Azra 1 → Continued",
@@ -273,7 +277,8 @@
     "5e-6 cosine",
     "2 × 8 = 16",
     "1 / 1,442; fixed",
-    "script + history log"
+    "script + history log",
+    "vlm_instruction_prompt.txt"
    ],
    [
     "Azra Joint",
@@ -282,7 +287,8 @@
     "1e-5 cosine",
     "2 × 8 = 16",
     "1 / 1,531; fixed",
-    "script + history log"
+    "script + history log",
+    "vlm_instruction_prompt.txt"
    ],
    [
     "CRNN+CTC (Curated)",
@@ -291,7 +297,8 @@
     "1e-3 cosine (per epoch)",
     "32 × 1 = 32",
     "40 / –; fixed, last epoch",
-    "script + summary log"
+    "script + summary log",
+    "–"
    ],
    [
     "CRNN+CTC (Joint)",
@@ -300,7 +307,8 @@
     "1e-3 cosine (per epoch)",
     "64 × 1 = 64",
     "15 / –; fixed, last epoch",
-    "script + summary log"
+    "script + summary log",
+    "–"
    ]
   ]
  },
@@ -1216,8 +1224,8 @@
    [
     "Azra 2-matched",
     "sherif1313, tied",
-    "not verifiable (no log on disk)",
-    "bf16",
+    "adamw_8bit / 0.01 / 1.0 / 0.05",
+    "bf16 + tf32",
     "greedy; image 256–768 × 28² px"
    ],
    [
@@ -1225,7 +1233,7 @@
     "sherif1313, tied",
     "adamw_torch / 0.0 / 1.0 / 0.05",
     "bf16 + tf32",
-    "greedy; image 256–768 × 28² px"
+    "greedy; image 4–256 × 28² px"
    ],
    [
     "Azra 1 → Continued, Azra Joint",

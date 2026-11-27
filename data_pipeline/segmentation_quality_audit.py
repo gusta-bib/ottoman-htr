@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Segmentation quality audit (manuscript Section 3.3, Table 5).
+Segmentation quality audit (manuscript Section 3.2.1, Table D3).
 
 Two modes, both computed - nothing is printed from constants:
   --gt GT.json --pred PRED.json   match annotated line boxes with detector boxes page by page

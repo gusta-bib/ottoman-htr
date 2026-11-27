@@ -47,15 +47,15 @@
 
 ### train
 
-| Model | Training data | Trainable parameters | LR (schedule) | Batch × accum. = effective | Epochs / steps; stopping rule | Source |
-|---|---|---|---|---|---|---|
-| Azra 1 | 1,418 lines + 2,000 pages | r = 16, α = 32 (39.8M) | 1e-5 cosine | 1 × 16 = 16 | 5 / 1,070; best eval loss (= last) | checkpoint logs |
-| Azra 2-matched | 23,071 bootstrapped lines | r = 16, α = 32 | 1e-5 cosine | 1 × 16 = 16 | 3 / 4,326; fixed | stated config.; no log on disk |
-| Azra 2-scaled | 23,071 bootstrapped lines | r = 32, α = 64, + projector (82.2M) | 3e-5 cosine | 14 × 2 = 28 | 4.55 / 3,750; early stop (patience 5), best 3,125 | checkpoint logs |
-| Azra 1 → Continued | Azra 1 adapter + 23,071 bootstrapped lines | r = 16, α = 32 (39.8M) | 5e-6 cosine | 2 × 8 = 16 | 1 / 1,442; fixed | script + history log |
-| Azra Joint | 1,418 curated + 23,071 bootstrapped lines | r = 16, α = 32 (39.8M) | 1e-5 cosine | 2 × 8 = 16 | 1 / 1,531; fixed | script + history log |
-| CRNN+CTC (Curated) | 1,418 curated lines | full network, random init. (8.74M) | 1e-3 cosine (per epoch) | 32 × 1 = 32 | 40 / –; fixed, last epoch | script + summary log |
-| CRNN+CTC (Joint) | 24,489 curated + bootstrapped lines | full network, random init. (8.79M) | 1e-3 cosine (per epoch) | 64 × 1 = 64 | 15 / –; fixed, last epoch | script + summary log |
+| Model | Training data | Trainable parameters | LR (schedule) | Batch × accum. = effective | Epochs / steps; stopping rule | Source | Instruction prompt |
+|---|---|---|---|---|---|---|---|
+| Azra 1 | 1,418 lines + 2,000 pages | r = 16, α = 32 (39.8M) | 1e-5 cosine | 1 × 16 = 16 | 5 / 1,070; best eval loss (= last) | checkpoint logs | vlm_instruction_prompt_two_sentence.txt |
+| Azra 2-matched | 22,068 bootstrapped lines | r = 16, α = 32 (39,774,208) | 1e-5 cosine | 1 × 16 = 16 | 5 / 6,900; best eval loss | training log + executed script | vlm_instruction_prompt.txt |
+| Azra 2-scaled | 23,071 bootstrapped lines | r = 32, α = 64, + projector (82.2M) | 3e-5 cosine | 14 × 2 = 28 | 4.55 / 3,750; early stop (patience 5), best 3,125 | checkpoint logs | vlm_instruction_prompt_two_sentence.txt |
+| Azra 1 → Continued | Azra 1 adapter + 23,071 bootstrapped lines | r = 16, α = 32 (39.8M) | 5e-6 cosine | 2 × 8 = 16 | 1 / 1,442; fixed | script + history log | vlm_instruction_prompt.txt |
+| Azra Joint | 1,418 curated + 23,071 bootstrapped lines | r = 16, α = 32 (39.8M) | 1e-5 cosine | 2 × 8 = 16 | 1 / 1,531; fixed | script + history log | vlm_instruction_prompt.txt |
+| CRNN+CTC (Curated) | 1,418 curated lines | full network, random init. (8.74M) | 1e-3 cosine (per epoch) | 32 × 1 = 32 | 40 / –; fixed, last epoch | script + summary log | – |
+| CRNN+CTC (Joint) | 24,489 curated + bootstrapped lines | full network, random init. (8.79M) | 1e-3 cosine (per epoch) | 64 × 1 = 64 | 15 / –; fixed, last epoch | script + summary log | – |
 
 ### zeroshot
 
@@ -204,8 +204,8 @@
 |---|---|---|---|---|
 | Zero-shot controls | Qwen2.5-VL-3B-Instruct; sherif1313 untied and tied | no training | bf16 | greedy, max_new_tokens = 512, repetition penalty 1.0 |
 | Azra 1 | sherif1313, tied | paged_adamw_8bit / 0.0 / 0.5 / 0.1 | bf16 + tf32 | greedy; image 256–768 × 28² px |
-| Azra 2-matched | sherif1313, tied | not verifiable (no log on disk) | bf16 | greedy; image 256–768 × 28² px |
-| Azra 2-scaled | sherif1313, tied | adamw_torch / 0.0 / 1.0 / 0.05 | bf16 + tf32 | greedy; image 256–768 × 28² px |
+| Azra 2-matched | sherif1313, tied | adamw_8bit / 0.01 / 1.0 / 0.05 | bf16 + tf32 | greedy; image 256–768 × 28² px |
+| Azra 2-scaled | sherif1313, tied | adamw_torch / 0.0 / 1.0 / 0.05 | bf16 + tf32 | greedy; image 4–256 × 28² px |
 | Azra 1 → Continued, Azra Joint | Azra 1 adapter (Continued); new adapter on tied sherif1313 (Joint) | AdamW / 0.01 / 1.0 / 0.05 | bf16 autocast | greedy; image 256–768 × 28² px |
 | CRNN+CTC (Curated, Joint) | random | AdamW / 1e-4 / 5.0 / none | bf16 autocast | greedy CTC; height 64 px, width ≤ 1024 px; vocabulary 70 / 156 incl. blank |
 | TrOCR-Arabic (zero-shot) | RayR1/trocr-base-arabic-handwritten | no training | fp32 | greedy, max_new_tokens = 160, 384 × 384 px |

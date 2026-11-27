@@ -8,7 +8,7 @@ Metrics printed here are corpus CER for monitoring only; reported values come fr
    - Trained on 1,418 curated Riqa training lines -> evaluated on Riqa-157 & MAKHZAN-142
    - Trained jointly on the curated lines + the bootstrapped training lines -> evaluated on Riqa-157 & MAKHZAN-142
 
-Runs safely in <10 GB VRAM on NVIDIA GB10 without affecting co-hosted services.
+Runs in <10 GB VRAM on a single GPU.
 Cleans up downloaded HuggingFace TrOCR checkpoint on completion.
 """
 

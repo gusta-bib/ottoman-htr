@@ -147,10 +147,10 @@ def main():
         ["Azra 1", f"{d('prov.riqa.train_lines')} lines + {d('prov.yok.azra1_pages.train')} pages", f"r = 16, α = 32 ({d('train.azra1.adapter_params')})",
          f"{lr(a1['training_args']['learning_rate'])} cosine", f"{a1['training_args']['per_device_train_batch_size']} × {a1['training_args']['gradient_accumulation_steps']} = {a1['training_args']['per_device_train_batch_size'] * a1['training_args']['gradient_accumulation_steps']}",
          f"{a1['trainer_state']['num_train_epochs']} / {a1['trainer_state']['global_step']:,}; best eval loss (= last)", "checkpoint logs"],
-        ["Azra 2-matched", f"{d('prov.yok.bootstrap_lines.train')} bootstrapped lines", f"r = {TC['azra2_matched']['stated']['lora_r']}, α = {TC['azra2_matched']['stated']['lora_alpha']}",
-         f"{lr(TC['azra2_matched']['stated']['learning_rate'])} cosine",
-         f"{TC['azra2_matched']['stated']['per_device_train_batch_size']} × {TC['azra2_matched']['stated']['gradient_accumulation_steps']} = {TC['azra2_matched']['stated']['per_device_train_batch_size'] * TC['azra2_matched']['stated']['gradient_accumulation_steps']}",
-         f"{TC['azra2_matched']['stated']['num_train_epochs']} / {TC['azra2_matched']['stated']['global_step']:,}; fixed", "stated config.; no log on disk"],
+        ["Azra 2-matched", f"{TC['azra2_matched']['trainer_state']['train_lines']:,} bootstrapped lines", f"r = {TC['azra2_matched']['lora']['r']}, α = {TC['azra2_matched']['lora']['lora_alpha']} ({TC['azra2_matched']['adapter_params']:,})",
+         f"{lr(TC['azra2_matched']['training_args']['learning_rate'])} cosine",
+         f"{TC['azra2_matched']['training_args']['per_device_train_batch_size']} × {TC['azra2_matched']['training_args']['gradient_accumulation_steps']} = {TC['azra2_matched']['training_args']['per_device_train_batch_size'] * TC['azra2_matched']['training_args']['gradient_accumulation_steps']}",
+         f"{TC['azra2_matched']['training_args']['num_train_epochs']} / {TC['azra2_matched']['trainer_state']['global_step']:,}; best eval loss", "training log + executed script"],
         ["Azra 2-scaled", f"{d('prov.yok.bootstrap_lines.train')} bootstrapped lines", f"r = 32, α = 64, + projector ({d('train.azra2_scaled.adapter_params')})",
          f"{lr(a2['training_args']['learning_rate'])} cosine", f"{a2['training_args']['per_device_train_batch_size']} × {a2['training_args']['gradient_accumulation_steps']} = {a2['training_args']['per_device_train_batch_size'] * a2['training_args']['gradient_accumulation_steps']}",
          f"{a2['trainer_state']['epoch']:.2f} / {a2['trainer_state']['global_step']:,}; early stop (patience {a2['trainer_state']['early_stopping']['early_stopping_patience']}), best {a2['trainer_state']['best_checkpoint_step']:,}", "checkpoint logs"],
@@ -165,7 +165,9 @@ def main():
         run = TC[k]["run"]
         rows.append([NAMES[k], data, f"full network, random init. ({d(f'train.{k}.params')})", "1e-3 cosine (per epoch)",
                      f"{run['batch_size']} × 1 = {run['batch_size']}", f"{run['epochs']} / –; fixed, last epoch", "script + summary log"])
-    T["train"] = {"header": ["Model", "Training data", "Trainable parameters", "LR (schedule)", "Batch × accum. = effective", "Epochs / steps; stopping rule", "Source"], "rows": rows}
+    for r in rows:
+        k = {v: kk for kk, v in NAMES.items()}.get(r[0]); r.append(os.path.basename(TC[k]["instruction_prompt"]) if k in TC and "instruction_prompt" in TC[k] else "–")
+    T["train"] = {"header": ["Model", "Training data", "Trainable parameters", "LR (schedule)", "Batch × accum. = effective", "Epochs / steps; stopping rule", "Source", "Instruction prompt"], "rows": rows}
     # T8 zero-shot controls
     rows = []
     for s in ("vanilla_qwen", "sherif_untied", "base_tied"):
@@ -217,8 +219,8 @@ def main():
     T["replic"] = {"header": ["Model", "Initialisation", "Optimiser / weight decay / grad. clip / warm-up", "Precision", "Decoding / input"], "rows": [
         ["Zero-shot controls", "Qwen2.5-VL-3B-Instruct; sherif1313 untied and tied", "no training", "bf16", "greedy, max_new_tokens = 512, repetition penalty 1.0"],
         ["Azra 1", "sherif1313, tied", f"{a1a['optim']} / {a1a['weight_decay']} / {a1a['max_grad_norm']} / {a1a['warmup_ratio']}", "bf16 + tf32", "greedy; image 256–768 × 28² px"],
-        ["Azra 2-matched", "sherif1313, tied", "not verifiable (no log on disk)", "bf16", "greedy; image 256–768 × 28² px"],
-        ["Azra 2-scaled", "sherif1313, tied", f"{a2a['optim']} / {a2a['weight_decay']} / {a2a['max_grad_norm']} / {a2a['warmup_ratio']}", "bf16 + tf32", "greedy; image 256–768 × 28² px"],
+        ["Azra 2-matched", "sherif1313, tied", "adamw_8bit / 0.01 / 1.0 / 0.05", "bf16 + tf32", "greedy; image 256–768 × 28² px"],
+        ["Azra 2-scaled", "sherif1313, tied", f"{a2a['optim']} / {a2a['weight_decay']} / {a2a['max_grad_norm']} / {a2a['warmup_ratio']}", "bf16 + tf32", "greedy; image 4–256 × 28² px"],
         ["Azra 1 → Continued, Azra Joint", "Azra 1 adapter (Continued); new adapter on tied sherif1313 (Joint)",
          f"AdamW / {r5['weight_decay']} / {r5['max_grad_norm']} / {r5['warmup_ratio']}", "bf16 autocast", "greedy; image 256–768 × 28² px"],
         ["CRNN+CTC (Curated, Joint)", "random", f"AdamW / 1e-4 / {cr['max_grad_norm']} / none", "bf16 autocast",

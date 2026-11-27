@@ -5,11 +5,12 @@ run_vlm_inference.py - produce a prediction CSV for one VLM on one test set.
 
 The decoding code is the one executed for Azra 1 -> Continued and Azra Joint
 (train_eval_azra_continued_and_joint.py, function evaluate_benchmark): greedy decoding,
-max_new_tokens = 512, image min/max pixels 256*28*28 / 768*28*28, instruction prompt from
-data_pipeline/prompts/vlm_instruction_prompt.txt.  The released prediction CSVs of the
+max_new_tokens = 512, image min/max pixels 256*28*28 / 768*28*28 by default, and an instruction prompt file
+(default data_pipeline/prompts/vlm_instruction_prompt.txt; per-model prompts and pixel limits in
+training_logs/training_configurations.json and data_pipeline/prompts/README.md).  The released prediction CSVs of the
 earlier runs (Vanilla Qwen, sherif1313 tied/untied, Azra 1, Azra 2-matched, Azra 2-scaled)
-were produced with the same settings by earlier per-model scripts that also printed
-line-averaged metrics; those scripts were retired.  This script writes predictions ONLY;
+were produced by earlier per-model scripts with each model's own prompt and pixel limits (the executed
+Azra 1 and Azra 2-scaled evaluation cells are in executed/); their line-averaged printouts are not used.  This script writes predictions ONLY;
 every metric is computed by master_evaluation_suite.py (or evaluate_external_gold.py).
 
 Examples
@@ -33,10 +34,10 @@ from normalization_policy import clean_raw_output  # noqa: E402
 PROMPT = open(os.path.join(REPO, "data_pipeline", "prompts", "vlm_instruction_prompt.txt"), encoding="utf-8").read().strip()
 
 
-def load(base, adapter=None, tie=False):
+def load(base, adapter=None, tie=False, min_pixels=256 * 28 * 28, max_pixels=768 * 28 * 28):
     import torch
     from transformers import AutoProcessor, Qwen2_5_VLForConditionalGeneration
-    proc = AutoProcessor.from_pretrained(base, min_pixels=256 * 28 * 28, max_pixels=768 * 28 * 28, trust_remote_code=True)
+    proc = AutoProcessor.from_pretrained(base, min_pixels=min_pixels, max_pixels=max_pixels, trust_remote_code=True)
     model = Qwen2_5_VLForConditionalGeneration.from_pretrained(base, dtype=torch.bfloat16, device_map={"": 0},
                                                                trust_remote_code=True, attn_implementation="sdpa")
     if tie and not model.config.tie_word_embeddings:
@@ -51,11 +52,11 @@ def load(base, adapter=None, tie=False):
     return model, proc
 
 
-def predict(model, proc, image_path, max_new_tokens=512):
+def predict(model, proc, image_path, max_new_tokens=512, prompt=None):
     import torch
     from PIL import Image
     img = Image.open(image_path).convert("RGB")
-    msgs = [{"role": "user", "content": [{"type": "image", "image": img}, {"type": "text", "text": PROMPT}]}]
+    msgs = [{"role": "user", "content": [{"type": "image", "image": img}, {"type": "text", "text": prompt or PROMPT}]}]
     text = proc.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True)
     inputs = proc(text=[text], images=[img], padding=False, return_tensors="pt").to("cuda")
     with torch.no_grad():
@@ -73,12 +74,17 @@ def main():
     ap.add_argument("--images", required=True, help="directory of line images")
     ap.add_argument("--out", required=True)
     ap.add_argument("--max-new-tokens", type=int, default=512)
+    ap.add_argument("--prompt-file", default=os.path.join(REPO, "data_pipeline", "prompts", "vlm_instruction_prompt.txt"),
+                    help="instruction prompt; Azra 1 and Azra 2-scaled used vlm_instruction_prompt_two_sentence.txt")
+    ap.add_argument("--min-pixels", type=int, default=256 * 28 * 28)
+    ap.add_argument("--max-pixels", type=int, default=768 * 28 * 28, help="Azra 2-scaled: --min-pixels 3136 --max-pixels 200704")
     a = ap.parse_args()
-    model, proc = load(a.base, a.adapter, a.tie)
+    prompt = open(a.prompt_file, encoding="utf-8").read().strip()
+    model, proc = load(a.base, a.adapter, a.tie, a.min_pixels, a.max_pixels)
     rows = []
     for fn in sorted(f for f in os.listdir(a.images) if f.lower().endswith((".png", ".jpg", ".jpeg"))):
         rows.append({"sample_id": os.path.splitext(fn)[0], "filename": fn,
-                     "prediction": predict(model, proc, os.path.join(a.images, fn), a.max_new_tokens)})
+                     "prediction": predict(model, proc, os.path.join(a.images, fn), a.max_new_tokens, prompt)})
         print(f"{len(rows)}\t{fn}", flush=True)
     pd.DataFrame(rows).to_csv(a.out, index=False, encoding="utf-8-sig")
 

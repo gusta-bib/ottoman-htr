@@ -3,12 +3,11 @@
 """
 train_azra_lora_hf.py - complete LoRA training entry point for Azra 1, Azra 2-matched and Azra 2-scaled.
 
-IMPORTANT (provenance): these three models were originally trained in Google Colab notebooks that are no
-longer available.  This script is a RECONSTRUCTION that reproduces the configuration recorded in the saved
-checkpoints (training_logs/*trainer_state.json, the training arguments parsed from training_args.bin and the
-adapter configurations; see training_logs/training_configurations.json).  Values are read from that file, not
-typed here.  Azra 2-matched has no surviving log; its configuration is the one documented with the model and
-is marked "stated" in training_configurations.json.
+Provenance: the executed training code of the three models is released in `executed/`
+(azra1_training_colab.py and azra2_scaled_training_colab.py: Colab notebook cells; azra2_matched_training.py:
+local script, log in training_logs/azra2_matched_training_log.txt).  This script is a maintained, single entry
+point that reproduces those configurations; every value is read from training_logs/training_configurations.json
+(checkpoint files for Azra 1 and Azra 2-scaled, training log and executed script for Azra 2-matched).
 
 What is reproduced exactly: base checkpoint and weight-tying repair, LoRA rank/alpha/dropout/target modules,
 optimizer, learning rate, schedule, warm-up, weight decay, gradient clipping, per-device batch size, gradient
@@ -35,21 +34,12 @@ REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
 sys.path.insert(0, os.path.join(REPO, "training_and_evaluation", "evaluation"))
 from normalization_policy import clean_raw_output  # noqa: E402
 
-PROMPT = open(os.path.join(REPO, "data_pipeline", "prompts", "vlm_instruction_prompt.txt"), encoding="utf-8").read().strip()
+PROMPT = None  # set per regime in main() from training_configurations.json
 TC = json.load(open(os.path.join(REPO, "training_logs", "training_configurations.json"), encoding="utf-8"))
 BASE = "sherif1313/Arabic-English-handwritten-OCR-v3"
 
 
 def regime_config(name):
-    if name == "azra2_matched":
-        s = TC["azra2_matched"]["stated"]
-        return {"lora": {"r": s["lora_r"], "lora_alpha": s["lora_alpha"], "lora_dropout": 0.05,
-                         "target_modules": ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj", "qkv", "fc1", "fc2"]},
-                "args": {"per_device_train_batch_size": s["per_device_train_batch_size"], "gradient_accumulation_steps": s["gradient_accumulation_steps"],
-                         "learning_rate": s["learning_rate"], "num_train_epochs": s["num_train_epochs"], "lr_scheduler_type": "cosine",
-                         "warmup_ratio": 0.05, "weight_decay": 0.01, "optim": "paged_adamw_8bit", "bf16": True,
-                         "gradient_checkpointing": True, "seed": 42},
-                "best_metric": None, "patience": None}
     c = TC[name]
     a = dict(c["training_args"])
     lora = {k: c["lora"][k] for k in ("r", "lora_alpha", "lora_dropout", "target_modules")}
@@ -57,8 +47,13 @@ def regime_config(name):
             "weight_decay", "num_train_epochs", "optim", "bf16", "tf32", "gradient_checkpointing", "seed", "eval_steps",
             "save_steps", "max_grad_norm", "load_best_model_at_end")
     args = {k: a[k] for k in keep if k in a}
-    es = c["trainer_state"]["early_stopping"] or {}
-    return {"lora": lora, "args": args, "best_metric": a.get("metric_for_best_model"), "patience": es.get("early_stopping_patience")}
+    es = (c.get("trainer_state") or {}).get("early_stopping") or {}
+    patience = es.get("early_stopping_patience", a.get("early_stopping_patience"))
+    metric = a.get("metric_for_best_model")
+    prompt = open(os.path.join(REPO, c["instruction_prompt"]), encoding="utf-8").read().strip()
+    min_px, max_px = c["image_pixels_min_max"]
+    return {"lora": lora, "args": args, "best_metric": metric, "patience": patience, "prompt": prompt,
+            "min_pixels": min_px, "max_pixels": max_px}
 
 
 def line_pairs(img_dir, txt_dir, ids=None, txt_ext=(".gt.txt", ".txt")):
@@ -127,6 +122,8 @@ def main():
     ap.add_argument("--dry-run", action="store_true", help="print the resolved configuration and data sizes only")
     a = ap.parse_args()
     cfg = regime_config(a.regime)
+    global PROMPT
+    PROMPT = cfg["prompt"]
     train, val = build_data(a, a.regime)
     print(json.dumps({"regime": a.regime, "train_items": len(train), "val_items": len(val), **cfg}, indent=1, default=str))
     if a.dry_run:
@@ -137,7 +134,7 @@ def main():
     from rapidfuzz.distance import Levenshtein
     from transformers import (AutoProcessor, EarlyStoppingCallback, Qwen2_5_VLForConditionalGeneration, Trainer,
                               TrainingArguments)
-    proc = AutoProcessor.from_pretrained(a.base, min_pixels=256 * 28 * 28, max_pixels=768 * 28 * 28, trust_remote_code=True)
+    proc = AutoProcessor.from_pretrained(a.base, min_pixels=cfg["min_pixels"], max_pixels=cfg["max_pixels"], trust_remote_code=True)
     model = Qwen2_5_VLForConditionalGeneration.from_pretrained(a.base, dtype=torch.bfloat16, trust_remote_code=True)
     if not model.config.tie_word_embeddings:  # Section 3.1 weight-tying repair
         model.lm_head.weight = model.get_input_embeddings().weight

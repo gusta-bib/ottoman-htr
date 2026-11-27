@@ -2,7 +2,7 @@
 
 Code, fixed references, predictions, logs, manifests and audit records for the IJDAR manuscript
 
-> **Cross-Lingual Vision-Language Adaptation and Automated Data Bootstrapping for Line-Level Ottoman Turkish Handwritten Text Recognition**
+> **Cross-Lingual Transfer Learning and Automated Data Bootstrapping for VLM-Based Line-Level Ottoman Turkish Handwritten Text Recognition**
 > Gökhan Usta, Oğuz Alpoğlu, Fatih Günaydın
 
 The study asks two questions: (a) what cross-lingual transfer from an Arabic–English handwriting VLM
@@ -47,7 +47,7 @@ list, line by line, the fixed reference and the (cleaned) prediction of every sy
   (identical to `sacrebleu.corpus_chrf`). Raw strings are cleaned only (reasoning tags removed, lines joined);
   normalised strings follow `normalization_policy.py`.
 * **Uncertainty**: cluster bootstrap, B = 10,000, seed 42. Clusters: Osmanlica.com document image (Riqa-157,
-  Riqa-112) and manuscript page (MAKHZAN-142); cluster counts are in the registry (`*.n_clusters`). Every replicate recomputes all corpus metrics from summed
+  Riqa-112) and manuscript page (MAKHZAN-142, Osman Ağa-201); cluster counts are in the registry (`*.n_clusters`). Every replicate recomputes all corpus metrics from summed
   counts; the same draws are used for all systems (paired).
 * **p-values**: two-sided percentile-inversion p = 2·min(P*(Δ ≤ 0), P*(Δ ≥ 0)), bounded below by 1/B; values at the
   bound are written `p ≤ 1/B` (after Holm: `p_Holm ≤ m/B`). Holm correction within each benchmark × metric
@@ -70,14 +70,15 @@ this revision is kept in `evaluation/legacy/` **only** to document how the Riqa-
 | Table 2 (zero-shot controls) | `master_evaluation_suite.py` → `generate_all_paper_tables.py` (`zeroshot`) | `evaluation_results/{riqa_157,makhzan_142}/*.csv` |
 | Tables 3–5 (Riqa-157, Riqa-112, MAKHZAN-142) | `master_evaluation_suite.py` (registry keys `<benchmark>.<system>.*`) | references in `test_data/`, predictions in `evaluation_results/` |
 | Table 6 (paired tests) | `master_evaluation_suite.py` | `all_pairwise_bootstrap_holm.csv` (registry keys `pair.*`) |
-| Table 7 (ya/kaf substitutions, error groups) | `master_evaluation_suite.py` | `error_analysis.json` (registry keys `err.*`) |
+| Table 7 (Osman Ağa-201) | `evaluate_external_gold.py` | `test_data/Osman_Aga_201/manifest.csv`, `evaluation_results/osman_aga_201/` |
+| Table 8 (ya/kaf substitutions, error groups) | `master_evaluation_suite.py` | `error_analysis.json` (registry keys `err.*`) |
 | Table B1 (normalization) | `generate_all_paper_tables.py` (`normtab`) | `normalization_policy.py` |
 | Table D1 (threshold sensitivity) | `generate_all_paper_tables.py` (`thresh`) | `audit_data/threshold_sensitivity_results.json` |
 | Table D2 (rubric audit) | `generate_all_paper_tables.py` (`audit`) | `audit_data/audit_pairs.csv` |
 | Table D3 (segmentation, rejected crops) | `generate_all_paper_tables.py` (`seg`) | `audit_data/segmentation_20pages_per_page_results.csv`, `segmentation_20pages_summary_from_report.json`, `rejected_100_audit.csv`, `bootstrapping_pipeline_counts.json` |
 | Table D4 (benchmarks) | `generate_all_paper_tables.py` (`bench`) | `test_data/*`, `provenance_overlap.json` |
-| Fig. 1 (data flow) | `figures/generate_fig1_pipeline.py` (matplotlib) | `number_registry.json` |
-| (supplementary) CI plot | `figures/generate_fig5_benchmark.py` | `number_registry.json` |
+| Fig. 1 (workflow) | `figures/generate_fig1_pipeline.py` (matplotlib) | – |
+| (supplementary, not in the manuscript) CI plot | `figures/generate_fig5_benchmark.py` | `number_registry.json` |
 
 ## Repository structure
 
@@ -85,67 +86,77 @@ this revision is kept in `evaluation/legacy/` **only** to document how the Riqa-
 test_data/Riqa_157_test_set/      ground_truth/*.txt, riqa_157_metadata.json (Riqa-112 membership),
                                   riqa_157_image_manifest.csv (SHA-256 of the line images; images NOT included)
 test_data/MAKHZAN_142_test_set/   images/, ground_truth/*.gt.txt
+test_data/Osman_Aga_201/          manifest.csv (references, expert decisions; images NOT included), README.md
 splits/                           riqa_curated_train_1418.txt, riqa_test_157.txt, riqa_test_112_conditional.txt,
                                   yok_pages_azra1_{train,val,test}.txt, bootstrap_lines_{train,val,test}.csv,
                                   makhzan_142.csv (manuscript, page, ALTO language/script, transcriber)
-evaluation_results/               predictions of every system; summary/ (see above); intermediate_checkpoints/
-training_logs/                    trainer_state.json and adapter configs (Azra 1, Azra 2-scaled), history logs
-                                  (Azra 1 -> Continued, Azra Joint), CRNN summary, training_configurations.json
-training_and_evaluation/training/ train_azra_lora_hf.py (Azra 1 / Azra 2-matched / Azra 2-scaled; see note),
-                                  train_eval_azra_continued_and_joint.py (executed)
+evaluation_results/               predictions of every system (riqa_157/, makhzan_142/, osman_aga_201/);
+                                  summary/ (see above); intermediate_checkpoints/
+training_logs/                    trainer_state.json and adapter configs (Azra 1, Azra 2-scaled), Azra 2-matched
+                                  training log, history logs (Azra 1 -> Continued, Azra Joint), CRNN summary,
+                                  training_configurations.json (all settings, prompts and pixel limits)
+training_and_evaluation/training/ train_azra_lora_hf.py (maintained entry point for Azra 1 / 2-matched / 2-scaled),
+                                  train_eval_azra_continued_and_joint.py (executed), executed/ (original code)
 training_and_evaluation/evaluation/ htr_stats.py, master_evaluation_suite.py, generate_all_paper_tables.py,
                                   normalization_policy.py, run_vlm_inference.py, run_crnn_baselines.py,
-                                  evaluate_external_gold.py
+                                  evaluate_external_gold.py, executed/ (original evaluation cells)
 data_pipeline/                    reverse_transliteration.py, prompts/, line_segmentation.py,
                                   difflib_alignment_and_bootstrapping.py, threshold_sensitivity_and_page_eval.py,
                                   segmentation_quality_audit.py, gold_standard_audit_sampling.py,
-                                  audit_provenance_overlap.py
+                                  audit_provenance_overlap.py, executed/ (original pipeline cells)
 audit_data/                       audit_pairs.csv (300 rubric-scored pairs), rejected_100_audit.csv,
                                   segmentation ground truth and per-page results, threshold results
-figures/                          Figures 1 and 5 (SVG with editable text, PDF, 600-dpi PNG) and their scripts
+figures/                          Figure 1 (SVG, PDF, 600-dpi PNG) and its script; supplementary Figure 5
 ```
 
-## Training code: what was executed and what is reconstructed
+## Training code: executed and maintained versions
 
+* `training/executed/` holds the code that produced the reported models, unchanged except for commented-out
+  notebook shell commands: `azra1_training_colab.py` and `azra2_scaled_training_colab.py` (Google Colab notebook
+  cells) and `azra2_matched_training.py` (local script; log in `training_logs/azra2_matched_training_log.txt`).
+* `training/train_azra_lora_hf.py` is a maintained single entry point that reproduces these three configurations
+  from `training_logs/training_configurations.json`, including each model's instruction prompt and image pixel
+  limits; `--dry-run` prints the resolved configuration.
 * `train_eval_azra_continued_and_joint.py` is the executed script of Azra 1 → Continued and Azra Joint
   (`--epochs_cont 1 --epochs_joint 1 --batch_size 2 --grad_accum 8`).
 * `run_crnn_baselines.py` is the executed CRNN+CTC script (TrOCR-Arabic is evaluated zero-shot only).
-* Azra 1, Azra 2-matched and Azra 2-scaled were trained in Colab notebooks that are no longer available.
-  `train_azra_lora_hf.py` is a complete HF-Trainer script that **reconstructs** them from the logged configuration
-  (`training_configurations.json`); `--dry-run` prints the resolved configuration. No log of Azra 2-matched survives;
-  its configuration is marked "stated".
-* `run_vlm_inference.py` writes predictions only; all metrics come from `master_evaluation_suite.py`.
+* `data_pipeline/executed/` holds the executed reverse-transliteration (Gemini 3.1 Flash Lite; API key removed),
+  draft-transcription/alignment and split cells; the maintained modules in `data_pipeline/` implement the same steps.
+* `run_vlm_inference.py` writes predictions only (`--prompt-file`, `--min-pixels`, `--max-pixels` select a model's
+  prompt and pixel limits); all metrics come from `master_evaluation_suite.py` and `evaluate_external_gold.py`.
 
 ## Prompts
 
-`data_pipeline/prompts/reverse_transliteration_system_prompt.txt` (verbatim, manuscript Appendix A) and
-`data_pipeline/prompts/vlm_instruction_prompt.txt` (training and inference instruction of all VLM regimes).
+`data_pipeline/prompts/README.md` lists which instruction prompt each model was trained and evaluated with:
+Azra 1 and Azra 2-scaled used `vlm_instruction_prompt_two_sentence.txt`; Azra 2-matched, Azra 1 → Continued and
+Azra Joint used `vlm_instruction_prompt.txt`, which is also used for all systems on the Osman Ağa test set.
+`reverse_transliteration_system_prompt.txt` is the Gemini system prompt (manuscript Appendix A).
 
-## External gold-standard set
+## Osman Ağa test set
 
 ```bash
-python training_and_evaluation/evaluation/evaluate_external_gold.py --gold-dir <gold> --preds-dir <preds> --out <out> \
-    [--allow-prescreen] [--docs a.docx,b.docx --manuscripts a.docx,b.docx --registry evaluation_results/summary/number_registry.json --apply]
+python training_and_evaluation/evaluation/evaluate_external_gold.py --gold-dir <dir with images/, manifest.csv> \
+    --preds-dir evaluation_results/osman_aga_201/predictions --out <out>
 ```
-Default selection: `audit_by == "human"` and `decision != "DROP"`; page clusters (folio + page_idx); results overall
-and per `source_pool`. Without `--apply` the script only reports what it would change.
+Selection: `audit_by == "human"` and `decision != "DROP"` (201 lines); page clusters (folio + page_idx); results overall
+and per alignment pool. The line images are not redistributed; see `test_data/Osman_Aga_201/README.md`.
 
 ## Data availability and known gaps
 
 * Riqa-157 line images come from Osmanlica.com; their redistribution rights are not settled, so only the reference
-  text, identifiers and SHA-256 checksums are released. MAKHZAN-142 images (OpenITI) are included.
+  text, identifiers and SHA-256 checksums are released. MAKHZAN-142 images (OpenITI MAKHZAN, CC BY-NC-SA 4.0) are
+  included. Osman Ağa page images belong to the CHURRO dataset (permission granted for research use) and are not
+  redistributed.
 * YÖK thesis facsimiles are not redistributed (copyright); the theses are cited in the manuscript.
-* LoRA adapters of Azra 1 → Continued and Azra Joint: [DOI/URL].
-* Not recoverable: the training log of Azra 2-matched; the detector boxes of the 20-page segmentation audit
-  (per-page counts are released from the original audit report); the original log of the candidate-crop total
-  of the bootstrapping run (`audit_data/bootstrapping_pipeline_counts.json` marks it as unverified).
+* Model weights (LoRA adapters and merged models) are available from the corresponding author on request.
+* Not recoverable: the detector boxes of the 20-page segmentation audit (per-page counts are released from the
+  original audit report).
 
 ## License
 
-To be confirmed by the authors before release (the previous release notes referred to CC BY 4.0).
-
-## Osman Ağa test set
-
-The third test set (201 expert-verified lines from the Osman Ağa manuscript, CHURRO dataset) is described in
-`test_data/Osman_Aga_201/README.md`; predictions and statistics are in `evaluation_results/osman_aga_201/`.
-The instruction prompts of each model are listed in `data_pipeline/prompts/README.md`.
+* Code (all `.py` files and scripts): MIT License, see `LICENSE`.
+* Data, annotations, predictions, audit records and figures created by the authors: CC BY-NC-SA 4.0, see
+  `LICENSE-DATA.md`.
+* Third-party material keeps its own terms: OpenITI MAKHZAN images and transcriptions (CC BY-NC-SA 4.0), the
+  Osman Ağa material from the CHURRO dataset (research use), Osmanlica.com references (rights not settled; released
+  as text references only), and the sherif1313 base model (see its model card).

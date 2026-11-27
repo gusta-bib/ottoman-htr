@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Canonical Ottoman Turkish orthographic normalisation policy (manuscript Section 3.4.1
+Canonical Ottoman Turkish orthographic normalisation policy (manuscript Section 3.3.1
 and Appendix B).  The code-point tables below ARE the specification: Appendix B of the
 manuscript is generated from `transformation_table()`, so paper and code cannot drift.
 

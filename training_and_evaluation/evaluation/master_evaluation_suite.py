@@ -45,7 +45,7 @@ RES = os.path.join(REPO, "evaluation_results")
 OUT = os.path.join(RES, "summary")
 B = H.B_DEFAULT
 SEED = H.SEED_DEFAULT
-TOST_MARGIN = 0.02  # 2.0 CER percentage points; chosen post hoc (see manuscript Section 3.4.2)
+TOST_MARGIN = 0.02  # 2.0 CER percentage points; chosen post hoc (see manuscript Section 4.4)
 
 # ------------------------------------------------------------------------- systems
 # key, display name, role in the study
@@ -536,9 +536,9 @@ def main():
     for k, v in (("precision", P), ("recall", Rc), ("f1", F), ("over_pct", segs["oversegmented_gt_lines"] / gt),
                  ("under_pct", segs["undersegmenting_pred_boxes"] / pr), ("missed_pct", (gt - tp) / gt)):
         R.add(f"seg.{k}", v, pct(v), SRC_SEG, "")
-    # corpus-level bootstrapping yield (pipeline log figures; see OPEN_QUESTIONS for provenance)
+    # corpus-level bootstrapping yield (candidate total from the executed bootstrapping run)
     pipe = json.load(open(os.path.join(REPO, "audit_data", "bootstrapping_pipeline_counts.json"), encoding="utf-8"))
-    SRC_PIPE = "audit_data/bootstrapping_pipeline_counts.json (candidate total UNVERIFIED) + provenance_overlap.json"
+    SRC_PIPE = "audit_data/bootstrapping_pipeline_counts.json (candidate total from the executed run) + provenance_overlap.json"
     cand = pipe["counts"]["candidate_crops"]
     kept = sum(prov["yok"]["bootstrap_lines"].values())
     rejd = cand - kept

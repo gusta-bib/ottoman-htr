@@ -3,7 +3,7 @@
 """
 Collect the training logs that survive on disk and derive one machine-readable
 `training_configurations.json` from them (used by master_evaluation_suite.py to build
-manuscript Table 7 / Appendix C; nothing in those tables is typed by hand).
+manuscript Table 1 / Appendix C; nothing in those tables is typed by hand).
 
 Sources
   * Azra 1          : Modeller/ottoman_qwen_htr/checkpoint-1070  (trainer_state.json, training_args.bin, adapter_config.json)
@@ -11,7 +11,8 @@ Sources
   * Azra 1->Continued, Azra Joint : history JSON written by train_eval_azra_continued_and_joint.py,
                       adapter_config.json of the archived epoch-1 adapters, and the launch command
   * CRNN+CTC        : summary JSON written by run_crnn_baselines.py and the executed script defaults
-  * Azra 2-matched  : NO checkpoint, trainer_state.json or log was found on disk (see OPEN_QUESTIONS.md)
+  * Azra 2-matched  : no trainer_state.json was saved; values come from the training log and the executed script
+                      (training_logs/azra2_matched_training_log.txt, training/executed/azra2_matched_training.py)
 
 training_args.bin is a pickled transformers.TrainingArguments object; it is read here
 with a restricted unpickler that never imports transformers/torch and never executes code.
@@ -50,6 +51,27 @@ class _SafeUnpickler(pickle.Unpickler):
     def persistent_load(self, pid):
         return None
 
+
+P1 = "data_pipeline/prompts/vlm_instruction_prompt.txt"
+P2 = "data_pipeline/prompts/vlm_instruction_prompt_two_sentence.txt"
+PROMPT_PIXELS = {  # from the executed notebooks / scripts (training and Riqa/MAKHZAN evaluation)
+    "azra1": (P2, [200704, 602112]), "azra2_matched": (P1, [200704, 602112]), "azra2_scaled": (P2, [3136, 200704]),
+    "azra1_continued": (P1, [200704, 602112]), "azra_joint": (P1, [200704, 602112])}
+AZRA2_MATCHED = {
+    "files": ["azra2_matched_training_log.txt", "../training_and_evaluation/training/executed/azra2_matched_training.py"],
+    "training_args": {"per_device_train_batch_size": 1, "gradient_accumulation_steps": 16, "learning_rate": 1e-5,
+                      "lr_scheduler_type": "cosine", "warmup_ratio": 0.05, "weight_decay": 0.01, "max_grad_norm": 1.0,
+                      "num_train_epochs": 5, "optim": "adamw_8bit", "bf16": True, "tf32": True, "gradient_checkpointing": True,
+                      "eval_steps": 250, "save_steps": 250, "metric_for_best_model": "eval_loss", "load_best_model_at_end": True,
+                      "early_stopping_patience": 6, "seed": 42},
+    "trainer_state": {"global_step": 6900, "epoch": 5.0, "train_runtime_hours": 22.3, "train_lines": 22068, "val_lines": 1281},
+    "lora": {"r": 16, "lora_alpha": 32, "lora_dropout": 0.05,
+             "target_modules": ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj", "qkv", "fc1", "fc2"],
+             "base_model_name_or_path": "sherif1313/Arabic-English-handwritten-OCR-v3"},
+    "adapter_params": 39774208,
+    "train_data": "22,068 of the 23,071 bootstrapped training lines (one part of the transferred split archive was empty)",
+    "source": "training log (2026-09-13) + executed script",
+}
 
 def read_training_args(path):
     z = zipfile.ZipFile(path)
@@ -139,13 +161,9 @@ def main():
         "source": "checkpoint files",
     }
     # --------------------------------------------------------- Azra 2-matched
-    cfg["azra2_matched"] = {
-        "files": [],
-        "source": "NO checkpoint/log on disk; values below are the configuration stated in the previous manuscript "
-                  "and repository and could not be verified (OPEN_QUESTIONS.md)",
-        "stated": {"per_device_train_batch_size": 1, "gradient_accumulation_steps": 16, "learning_rate": 1e-5,
-                   "num_train_epochs": 3, "global_step": 4326, "lora_r": 16, "lora_alpha": 32},
-    }
+    # Values from the training log and the executed script (training_logs/azra2_matched_training_log.txt,
+    # training_and_evaluation/training/executed/azra2_matched_training.py); the run saved no trainer_state.json.
+    cfg["azra2_matched"] = AZRA2_MATCHED
     # ------------------------------------------------- R5.M1 continued / joint
     launch = "--epochs_cont 1 --epochs_joint 1 --batch_size 2 --grad_accum 8"
     for key, hist, adir, lr, n_train in (
@@ -193,11 +211,13 @@ def main():
         "formula": "ceil(ceil(N / per_device_bs) / grad_accum) * epochs",
         "azra1_continued_expected_steps_for_N_23071": steps(23071, 2, 8, 1),
         "azra_joint_expected_steps_for_N_24489": steps(24489, 2, 8, 1),
-        "azra2_matched_expected_steps_for_N_23071": steps(23071, 1, 16, 3),
+        "azra2_matched_expected_steps_for_N_22068": steps(22068, 1, 16, 5),
     }
+    for k, (prompt, pixels) in PROMPT_PIXELS.items():
+        cfg[k]["instruction_prompt"] = prompt; cfg[k]["image_pixels_min_max"] = pixels
     with open(os.path.join(O, "training_configurations.json"), "w", encoding="utf-8") as f:
         json.dump(cfg, f, ensure_ascii=False, indent=2, default=str)
-    print(json.dumps({k: (v.get("training_args") or v.get("run") or v.get("stated") or v) for k, v in cfg.items()}, indent=1, default=str)[:4000])
+    print(json.dumps({k: (v.get("training_args") or v.get("run") or v) for k, v in cfg.items()}, indent=1, default=str)[:4000])
 
 
 if __name__ == "__main__":

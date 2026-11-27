@@ -86753,49 +86753,49 @@
   "key": "pipe.candidate_crops",
   "value": 112714,
   "display": "112,714",
-  "source": "audit_data/bootstrapping_pipeline_counts.json (candidate total UNVERIFIED) + provenance_overlap.json",
+  "source": "audit_data/bootstrapping_pipeline_counts.json (candidate total from the executed run) + provenance_overlap.json",
   "description": ""
  },
  "pipe.retained_pairs": {
   "key": "pipe.retained_pairs",
   "value": 25633,
   "display": "25,633",
-  "source": "audit_data/bootstrapping_pipeline_counts.json (candidate total UNVERIFIED) + provenance_overlap.json",
+  "source": "audit_data/bootstrapping_pipeline_counts.json (candidate total from the executed run) + provenance_overlap.json",
   "description": ""
  },
  "pipe.rejected_crops": {
   "key": "pipe.rejected_crops",
   "value": 87081,
   "display": "87,081",
-  "source": "audit_data/bootstrapping_pipeline_counts.json (candidate total UNVERIFIED) + provenance_overlap.json",
+  "source": "audit_data/bootstrapping_pipeline_counts.json (candidate total from the executed run) + provenance_overlap.json",
   "description": ""
  },
  "pipe.pages": {
   "key": "pipe.pages",
   "value": 1891,
   "display": "1,891",
-  "source": "audit_data/bootstrapping_pipeline_counts.json (candidate total UNVERIFIED) + provenance_overlap.json",
+  "source": "audit_data/bootstrapping_pipeline_counts.json (candidate total from the executed run) + provenance_overlap.json",
   "description": ""
  },
  "pipe.theses": {
   "key": "pipe.theses",
   "value": 18,
   "display": "18",
-  "source": "audit_data/bootstrapping_pipeline_counts.json (candidate total UNVERIFIED) + provenance_overlap.json",
+  "source": "audit_data/bootstrapping_pipeline_counts.json (candidate total from the executed run) + provenance_overlap.json",
   "description": ""
  },
  "pipe.retained_pct": {
   "key": "pipe.retained_pct",
   "value": 22.741629256347924,
   "display": "22.74%",
-  "source": "audit_data/bootstrapping_pipeline_counts.json (candidate total UNVERIFIED) + provenance_overlap.json",
+  "source": "audit_data/bootstrapping_pipeline_counts.json (candidate total from the executed run) + provenance_overlap.json",
   "description": ""
  },
  "pipe.rejected_pct": {
   "key": "pipe.rejected_pct",
   "value": 77.25837074365208,
   "display": "77.26%",
-  "source": "audit_data/bootstrapping_pipeline_counts.json (candidate total UNVERIFIED) + provenance_overlap.json",
+  "source": "audit_data/bootstrapping_pipeline_counts.json (candidate total from the executed run) + provenance_overlap.json",
   "description": ""
  },
  "train.azra1.lr": {

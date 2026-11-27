@@ -107,7 +107,12 @@
     },
     "adapter_params": 39774208,
     "train_data": "1,418 curated Osmanlica.com lines + 2,000 YOK page image/text pairs",
-    "source": "checkpoint files"
+    "source": "checkpoint files",
+    "instruction_prompt": "data_pipeline/prompts/vlm_instruction_prompt_two_sentence.txt",
+    "image_pixels_min_max": [
+      200704,
+      602112
+    ]
   },
   "azra2_scaled": {
     "files": [
@@ -446,20 +451,71 @@
     },
     "adapter_params": 82248448,
     "train_data": "bootstrapped YOK lines (train split)",
-    "source": "checkpoint files"
+    "source": "checkpoint files",
+    "instruction_prompt": "data_pipeline/prompts/vlm_instruction_prompt_two_sentence.txt",
+    "image_pixels_min_max": [
+      3136,
+      200704
+    ]
   },
   "azra2_matched": {
-    "files": [],
-    "source": "NO checkpoint/log on disk; values below are the configuration stated in the previous manuscript and repository and could not be verified (OPEN_QUESTIONS.md)",
-    "stated": {
+    "files": [
+      "azra2_matched_training_log.txt",
+      "../training_and_evaluation/training/executed/azra2_matched_training.py"
+    ],
+    "training_args": {
       "per_device_train_batch_size": 1,
       "gradient_accumulation_steps": 16,
       "learning_rate": 1e-05,
-      "num_train_epochs": 3,
-      "global_step": 4326,
-      "lora_r": 16,
-      "lora_alpha": 32
-    }
+      "lr_scheduler_type": "cosine",
+      "warmup_ratio": 0.05,
+      "weight_decay": 0.01,
+      "max_grad_norm": 1.0,
+      "num_train_epochs": 5,
+      "optim": "adamw_8bit",
+      "bf16": true,
+      "tf32": true,
+      "gradient_checkpointing": true,
+      "eval_steps": 250,
+      "save_steps": 250,
+      "metric_for_best_model": "eval_loss",
+      "load_best_model_at_end": true,
+      "early_stopping_patience": 6,
+      "seed": 42
+    },
+    "trainer_state": {
+      "global_step": 6900,
+      "epoch": 5.0,
+      "train_runtime_hours": 22.3,
+      "train_lines": 22068,
+      "val_lines": 1281
+    },
+    "lora": {
+      "r": 16,
+      "lora_alpha": 32,
+      "lora_dropout": 0.05,
+      "target_modules": [
+        "q_proj",
+        "k_proj",
+        "v_proj",
+        "o_proj",
+        "gate_proj",
+        "up_proj",
+        "down_proj",
+        "qkv",
+        "fc1",
+        "fc2"
+      ],
+      "base_model_name_or_path": "sherif1313/Arabic-English-handwritten-OCR-v3"
+    },
+    "adapter_params": 39774208,
+    "train_data": "22,068 of the 23,071 bootstrapped training lines (one part of the transferred split archive was empty)",
+    "source": "training log (2026-09-13) + executed script",
+    "instruction_prompt": "data_pipeline/prompts/vlm_instruction_prompt.txt",
+    "image_pixels_min_max": [
+      200704,
+      602112
+    ]
   },
   "azra1_continued": {
     "files": [
@@ -519,7 +575,12 @@
         "down_proj"
       ]
     },
-    "source": "training_and_evaluation/training/train_eval_azra_continued_and_joint.py (executed version) launched with --epochs_cont 1 --epochs_joint 1 --batch_size 2 --grad_accum 8; global steps from history JSON"
+    "source": "training_and_evaluation/training/train_eval_azra_continued_and_joint.py (executed version) launched with --epochs_cont 1 --epochs_joint 1 --batch_size 2 --grad_accum 8; global steps from history JSON",
+    "instruction_prompt": "data_pipeline/prompts/vlm_instruction_prompt.txt",
+    "image_pixels_min_max": [
+      200704,
+      602112
+    ]
   },
   "azra_joint": {
     "files": [
@@ -579,7 +640,12 @@
         "q_proj"
       ]
     },
-    "source": "training_and_evaluation/training/train_eval_azra_continued_and_joint.py (executed version) launched with --epochs_cont 1 --epochs_joint 1 --batch_size 2 --grad_accum 8; global steps from history JSON"
+    "source": "training_and_evaluation/training/train_eval_azra_continued_and_joint.py (executed version) launched with --epochs_cont 1 --epochs_joint 1 --batch_size 2 --grad_accum 8; global steps from history JSON",
+    "instruction_prompt": "data_pipeline/prompts/vlm_instruction_prompt.txt",
+    "image_pixels_min_max": [
+      200704,
+      602112
+    ]
   },
   "crnn_curated": {
     "files": [
@@ -631,6 +697,6 @@
     "formula": "ceil(ceil(N / per_device_bs) / grad_accum) * epochs",
     "azra1_continued_expected_steps_for_N_23071": 1442,
     "azra_joint_expected_steps_for_N_24489": 1531,
-    "azra2_matched_expected_steps_for_N_23071": 4326
+    "azra2_matched_expected_steps_for_N_22068": 6900
   }
 }

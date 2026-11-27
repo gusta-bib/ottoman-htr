@@ -1,0 +1,335 @@
+# Azra 2-matched training log (2026-09-13); progress-bar lines removed
+================================================================================
+🎯 OSMANLICA RİKA OCR - ARABIC-ENGLISH-OCR-V3 FINE-TUNING
+📌 Model Tabanı         : /home/fatih/Documents/ottoman/Arabic-English-handwritten-OCR-v3
+📌 Veri Seti Dizin Kökü : /home/fatih/Documents/ottoman/data-set/rika_line
+📌 LoRA Parametreleri   : r=16, alpha=32, target=Hibrit (LLM: 7 katman + Vision: qkv, fc1, fc2)
+📌 Görsel Sınırları     : min=200,704 px, max=602,112 px (Image Processor)
+📌 Öğrenme Oranı (LR)   : 1e-05
+📌 Batch Boyutu         : 1 (Grad Accum: 16, Efektif BS: 16)
+📌 Erken Durdurma       : loss (eval_loss)
+📌 Mimari Düzeltme      : lm_head -> embed_tokens bağlama (PP-8 / Azra 1 & 2)
+📌 Donanım Optimizasyonu: BF16 + Gradient Checkpointing + 8-bit AdamW + VRAM-Optimized Trainer
+================================================================================
+🔍 '/home/fatih/Documents/ottoman/data-set/rika_line' altındaki veri klasörleri taranıyor...
+  📁 [Train Bulundu]: /home/fatih/Documents/ottoman/data-set/rika_line/ground_truth_line_based_dataset-20260626T062242Z-3-002/ground_truth_line_based_dataset/train -> 0 örnek
+  📁 [Train Bulundu]: /home/fatih/Documents/ottoman/data-set/rika_line/ground_truth_line_based_dataset-20260626T062242Z-3-001/ground_truth_line_based_dataset/train -> 22,068 örnek
+  📁 [Val Bulundu]  : /home/fatih/Documents/ottoman/data-set/rika_line/ground_truth_line_based_dataset-20260626T062242Z-3-001/ground_truth_line_based_dataset/val -> 1,281 örnek
+  📁 [Test Bulundu] : /home/fatih/Documents/ottoman/data-set/rika_line/ground_truth_line_based_dataset-20260626T062242Z-3-001/ground_truth_line_based_dataset/test -> 1,281 örnek
+📊 TOPLAM Eğitim Seti (Train)  : 22,068 örnek
+📊 TOPLAM Doğrulama Seti (Val) : 1,281 örnek
+📊 TOPLAM Test Seti (Test)     : 1,281 örnek
+⏳ AutoProcessor yükleniyor...
+✅ processor.image_processor sınırları ayarlandı: min=200,704 px, max=602,112 px
+⏳ Model BF16 formatında GPU'ya yükleniyor...
+[transformers] Qwen2_5_VLForConditionalGeneration LOAD REPORT from: /home/fatih/Documents/ottoman/Arabic-English-handwritten-OCR-v3
+Key            | Status  |
+---------------+---------+-
+lm_head.weight | MISSING |
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[transformers] warmup_ratio is deprecated and will be removed in v5.2. Use `warmup_steps` instead.
+✅ lm_head manuel olarak embed_tokens'a bağlandı (checkpoint eksikliği düzeltildi).
+✅ Gradient Checkpointing AÇIK (use_reentrant=False), use_cache=False
+⏳ LoRA Adaptörleri ekleniyor (r=16, alpha=32)...
+🎯 Hedef Katmanlar (10 adet): ['q_proj', 'k_proj', 'v_proj', 'o_proj', 'gate_proj', 'up_proj', 'down_proj', 'qkv', 'fc1', 'fc2']
+✅ lm_head & embed_tokens donduruldu.
+trainable params: 39,774,208 || all params: 3,794,397,184 || trainable%: 1.0482
+🆕 Checkpoint bulunamadı, eğitim sıfırdan başlayacak.
+================================================================================
+🔥 FINE-TUNING BAŞLATILIYOR...
+================================================================================
+{'loss': '3.264', 'grad_norm': '3.868', 'learning_rate': '1.42e-06', 'epoch': '0.03625'}
+{'loss': '3.179', 'grad_norm': '5.724', 'learning_rate': '2.145e-06', 'epoch': '0.05438'}
+{'loss': '3.251', 'grad_norm': '3.822', 'learning_rate': '2.87e-06', 'epoch': '0.0725'}
+{'loss': '2.972', 'grad_norm': '7.611', 'learning_rate': '3.594e-06', 'epoch': '0.09063'}
+{'loss': '2.809', 'grad_norm': '3.216', 'learning_rate': '4.319e-06', 'epoch': '0.1088'}
+{'loss': '2.601', 'grad_norm': '5.735', 'learning_rate': '5.043e-06', 'epoch': '0.1269'}
+{'loss': '2.412', 'grad_norm': '2.888', 'learning_rate': '5.768e-06', 'epoch': '0.145'}
+{'loss': '2.278', 'grad_norm': '2.794', 'learning_rate': '6.493e-06', 'epoch': '0.1631'}
+{'loss': '2.181', 'grad_norm': '4.367', 'learning_rate': '7.217e-06', 'epoch': '0.1813'}
+{'loss': '2.097', 'grad_norm': '4.031', 'learning_rate': '7.942e-06', 'epoch': '0.1994'}
+{'loss': '2.003', 'grad_norm': '3.179', 'learning_rate': '8.667e-06', 'epoch': '0.2175'}
+{'loss': '1.914', 'grad_norm': '3.329', 'learning_rate': '9.391e-06', 'epoch': '0.2356'}
+{'loss': '1.892', 'grad_norm': '2.918', 'learning_rate': '1e-05', 'epoch': '0.2538'}
+{'loss': '1.787', 'grad_norm': '4.924', 'learning_rate': '1e-05', 'epoch': '0.2719'}
+{'loss': '1.703', 'grad_norm': '3.899', 'learning_rate': '9.998e-06', 'epoch': '0.29'}
+{'loss': '1.707', 'grad_norm': '5.924', 'learning_rate': '9.996e-06', 'epoch': '0.3081'}
+{'loss': '1.636', 'grad_norm': '4.802', 'learning_rate': '9.994e-06', 'epoch': '0.3263'}
+{'loss': '1.555', 'grad_norm': '5.545', 'learning_rate': '9.99e-06', 'epoch': '0.3444'}
+{'loss': '1.547', 'grad_norm': '3.837', 'learning_rate': '9.986e-06', 'epoch': '0.3625'}
+{'loss': '1.521', 'grad_norm': '4.513', 'learning_rate': '9.982e-06', 'epoch': '0.3806'}
+{'loss': '1.532', 'grad_norm': '3.511', 'learning_rate': '9.976e-06', 'epoch': '0.3988'}
+{'loss': '1.475', 'grad_norm': '5.015', 'learning_rate': '9.97e-06', 'epoch': '0.4169'}
+{'loss': '1.507', 'grad_norm': '4.863', 'learning_rate': '9.963e-06', 'epoch': '0.435'}
+{'loss': '1.441', 'grad_norm': '3.882', 'learning_rate': '9.955e-06', 'epoch': '0.4531'}
+{'loss': '1.397', 'grad_norm': '7.924', 'learning_rate': '9.947e-06', 'epoch': '0.4713'}
+{'loss': '1.37', 'grad_norm': '4.577', 'learning_rate': '9.938e-06', 'epoch': '0.4894'}
+{'loss': '1.395', 'grad_norm': '6.851', 'learning_rate': '9.928e-06', 'epoch': '0.5075'}
+{'loss': '1.36', 'grad_norm': '4.319', 'learning_rate': '9.918e-06', 'epoch': '0.5256'}
+{'loss': '1.342', 'grad_norm': '5.388', 'learning_rate': '9.907e-06', 'epoch': '0.5438'}
+{'loss': '1.338', 'grad_norm': '5.918', 'learning_rate': '9.895e-06', 'epoch': '0.5619'}
+{'loss': '1.313', 'grad_norm': '5.031', 'learning_rate': '9.882e-06', 'epoch': '0.58'}
+{'loss': '1.301', 'grad_norm': '4.018', 'learning_rate': '9.869e-06', 'epoch': '0.5982'}
+{'loss': '1.295', 'grad_norm': '5.182', 'learning_rate': '9.855e-06', 'epoch': '0.6163'}
+{'loss': '1.248', 'grad_norm': '5.007', 'learning_rate': '9.84e-06', 'epoch': '0.6344'}
+{'loss': '1.313', 'grad_norm': '7.179', 'learning_rate': '9.825e-06', 'epoch': '0.6525'}
+{'loss': '1.263', 'grad_norm': '5.124', 'learning_rate': '9.809e-06', 'epoch': '0.6707'}
+{'loss': '1.222', 'grad_norm': '5.361', 'learning_rate': '9.792e-06', 'epoch': '0.6888'}
+{'loss': '1.18', 'grad_norm': '5.001', 'learning_rate': '9.775e-06', 'epoch': '0.7069'}
+{'loss': '1.215', 'grad_norm': '4.398', 'learning_rate': '9.756e-06', 'epoch': '0.725'}
+{'loss': '1.2', 'grad_norm': '6.623', 'learning_rate': '9.738e-06', 'epoch': '0.7432'}
+{'loss': '1.159', 'grad_norm': '5.04', 'learning_rate': '9.718e-06', 'epoch': '0.7613'}
+{'loss': '1.226', 'grad_norm': '5.271', 'learning_rate': '9.698e-06', 'epoch': '0.7794'}
+{'loss': '1.237', 'grad_norm': '6.281', 'learning_rate': '9.677e-06', 'epoch': '0.7975'}
+{'loss': '1.161', 'grad_norm': '7.19', 'learning_rate': '9.656e-06', 'epoch': '0.8157'}
+{'loss': '1.21', 'grad_norm': '5.015', 'learning_rate': '9.633e-06', 'epoch': '0.8338'}
+{'loss': '1.122', 'grad_norm': '5.16', 'learning_rate': '9.611e-06', 'epoch': '0.8519'}
+{'loss': '1.131', 'grad_norm': '5.404', 'learning_rate': '9.587e-06', 'epoch': '0.87'}
+{'loss': '1.13', 'grad_norm': '5.194', 'learning_rate': '9.563e-06', 'epoch': '0.8882'}
+{'loss': '1.17', 'grad_norm': '6.022', 'learning_rate': '9.538e-06', 'epoch': '0.9063'}
+{'loss': '1.101', 'grad_norm': '7.259', 'learning_rate': '9.513e-06', 'epoch': '0.9244'}
+{'loss': '1.123', 'grad_norm': '5.686', 'learning_rate': '9.486e-06', 'epoch': '0.9425'}
+{'loss': '1.085', 'grad_norm': '7.761', 'learning_rate': '9.46e-06', 'epoch': '0.9607'}
+{'loss': '1.109', 'grad_norm': '7.418', 'learning_rate': '9.432e-06', 'epoch': '0.9788'}
+{'loss': '1.128', 'grad_norm': '6.031', 'learning_rate': '9.404e-06', 'epoch': '0.9969'}
+{'loss': '1.059', 'grad_norm': '7.194', 'learning_rate': '9.346e-06', 'epoch': '1.033'}
+{'loss': '1.042', 'grad_norm': '5.975', 'learning_rate': '9.316e-06', 'epoch': '1.051'}
+{'loss': '1.011', 'grad_norm': '5.474', 'learning_rate': '9.286e-06', 'epoch': '1.069'}
+{'loss': '1.036', 'grad_norm': '5.305', 'learning_rate': '9.255e-06', 'epoch': '1.087'}
+{'loss': '1.04', 'grad_norm': '6.352', 'learning_rate': '9.223e-06', 'epoch': '1.105'}
+{'loss': '1.031', 'grad_norm': '5.261', 'learning_rate': '9.19e-06', 'epoch': '1.123'}
+{'loss': '1.011', 'grad_norm': '8.389', 'learning_rate': '9.157e-06', 'epoch': '1.141'}
+{'loss': '1.033', 'grad_norm': '5.309', 'learning_rate': '9.124e-06', 'epoch': '1.16'}
+{'loss': '0.9821', 'grad_norm': '5.759', 'learning_rate': '9.09e-06', 'epoch': '1.178'}
+{'loss': '1.003', 'grad_norm': '7.525', 'learning_rate': '9.055e-06', 'epoch': '1.196'}
+{'loss': '0.9882', 'grad_norm': '5.877', 'learning_rate': '9.02e-06', 'epoch': '1.214'}
+{'loss': '0.978', 'grad_norm': '6.701', 'learning_rate': '8.984e-06', 'epoch': '1.232'}
+{'loss': '1.023', 'grad_norm': '8.461', 'learning_rate': '8.947e-06', 'epoch': '1.25'}
+{'loss': '0.9934', 'grad_norm': '9.083', 'learning_rate': '8.91e-06', 'epoch': '1.268'}
+{'loss': '0.9757', 'grad_norm': '6.715', 'learning_rate': '8.873e-06', 'epoch': '1.286'}
+{'loss': '0.9494', 'grad_norm': '7.249', 'learning_rate': '8.834e-06', 'epoch': '1.305'}
+{'loss': '0.9713', 'grad_norm': '7.077', 'learning_rate': '8.796e-06', 'epoch': '1.323'}
+{'loss': '0.9735', 'grad_norm': '5.395', 'learning_rate': '8.756e-06', 'epoch': '1.341'}
+{'loss': '0.9579', 'grad_norm': '6.13', 'learning_rate': '8.717e-06', 'epoch': '1.359'}
+{'loss': '0.9767', 'grad_norm': '6.095', 'learning_rate': '8.676e-06', 'epoch': '1.377'}
+{'loss': '0.9659', 'grad_norm': '5.419', 'learning_rate': '8.635e-06', 'epoch': '1.395'}
+{'loss': '0.9113', 'grad_norm': '6.641', 'learning_rate': '8.594e-06', 'epoch': '1.413'}
+{'loss': '0.9363', 'grad_norm': '5.977', 'learning_rate': '8.552e-06', 'epoch': '1.431'}
+{'loss': '0.9511', 'grad_norm': '6.945', 'learning_rate': '8.51e-06', 'epoch': '1.45'}
+{'loss': '0.9656', 'grad_norm': '6.188', 'learning_rate': '8.467e-06', 'epoch': '1.468'}
+{'loss': '0.9369', 'grad_norm': '5.764', 'learning_rate': '8.423e-06', 'epoch': '1.486'}
+{'loss': '0.9452', 'grad_norm': '6.252', 'learning_rate': '8.379e-06', 'epoch': '1.504'}
+{'loss': '0.9464', 'grad_norm': '6.922', 'learning_rate': '8.335e-06', 'epoch': '1.522'}
+{'loss': '0.9184', 'grad_norm': '27.78', 'learning_rate': '8.29e-06', 'epoch': '1.54'}
+{'loss': '0.9433', 'grad_norm': '5.04', 'learning_rate': '8.245e-06', 'epoch': '1.558'}
+{'loss': '0.9161', 'grad_norm': '5.879', 'learning_rate': '8.199e-06', 'epoch': '1.576'}
+{'loss': '0.928', 'grad_norm': '7.138', 'learning_rate': '8.153e-06', 'epoch': '1.595'}
+{'loss': '0.9459', 'grad_norm': '5.92', 'learning_rate': '8.106e-06', 'epoch': '1.613'}
+{'loss': '0.9294', 'grad_norm': '8.111', 'learning_rate': '8.059e-06', 'epoch': '1.631'}
+{'loss': '0.9864', 'grad_norm': '6.482', 'learning_rate': '8.011e-06', 'epoch': '1.649'}
+{'loss': '0.9352', 'grad_norm': '8.247', 'learning_rate': '7.963e-06', 'epoch': '1.667'}
+{'loss': '0.9236', 'grad_norm': '7.993', 'learning_rate': '7.915e-06', 'epoch': '1.685'}
+{'loss': '0.9471', 'grad_norm': '8.227', 'learning_rate': '7.866e-06', 'epoch': '1.703'}
+{'loss': '0.9473', 'grad_norm': '5.641', 'learning_rate': '7.816e-06', 'epoch': '1.721'}
+{'loss': '0.9275', 'grad_norm': '6.262', 'learning_rate': '7.767e-06', 'epoch': '1.74'}
+{'loss': '0.9582', 'grad_norm': '5.579', 'learning_rate': '7.717e-06', 'epoch': '1.758'}
+{'loss': '0.87', 'grad_norm': '6.851', 'learning_rate': '7.666e-06', 'epoch': '1.776'}
+{'loss': '0.9518', 'grad_norm': '8.338', 'learning_rate': '7.615e-06', 'epoch': '1.794'}
+{'loss': '0.947', 'grad_norm': '10.52', 'learning_rate': '7.564e-06', 'epoch': '1.812'}
+{'loss': '0.914', 'grad_norm': '7.452', 'learning_rate': '7.512e-06', 'epoch': '1.83'}
+{'loss': '0.8706', 'grad_norm': '6.146', 'learning_rate': '7.46e-06', 'epoch': '1.848'}
+{'loss': '0.9186', 'grad_norm': '7.035', 'learning_rate': '7.408e-06', 'epoch': '1.866'}
+{'loss': '0.8896', 'grad_norm': '9.698', 'learning_rate': '7.355e-06', 'epoch': '1.885'}
+{'loss': '0.8824', 'grad_norm': '8.027', 'learning_rate': '7.302e-06', 'epoch': '1.903'}
+{'loss': '0.8981', 'grad_norm': '9.805', 'learning_rate': '7.249e-06', 'epoch': '1.921'}
+{'loss': '0.9181', 'grad_norm': '9.95', 'learning_rate': '7.195e-06', 'epoch': '1.939'}
+{'loss': '0.9007', 'grad_norm': '8.054', 'learning_rate': '7.141e-06', 'epoch': '1.957'}
+{'loss': '0.9211', 'grad_norm': '7.927', 'learning_rate': '7.087e-06', 'epoch': '1.975'}
+{'loss': '0.8491', 'grad_norm': '6.522', 'learning_rate': '7.033e-06', 'epoch': '1.993'}
+{'loss': '0.8693', 'grad_norm': '9.594', 'learning_rate': '6.923e-06', 'epoch': '2.029'}
+{'loss': '0.8358', 'grad_norm': '7.03', 'learning_rate': '6.867e-06', 'epoch': '2.047'}
+{'loss': '0.8223', 'grad_norm': '5.92', 'learning_rate': '6.811e-06', 'epoch': '2.065'}
+{'loss': '0.8335', 'grad_norm': '7.34', 'learning_rate': '6.755e-06', 'epoch': '2.083'}
+{'loss': '0.8029', 'grad_norm': '7.332', 'learning_rate': '6.699e-06', 'epoch': '2.102'}
+{'loss': '0.8164', 'grad_norm': '7.229', 'learning_rate': '6.643e-06', 'epoch': '2.12'}
+{'loss': '0.8289', 'grad_norm': '7.094', 'learning_rate': '6.586e-06', 'epoch': '2.138'}
+{'loss': '0.8153', 'grad_norm': '6.293', 'learning_rate': '6.529e-06', 'epoch': '2.156'}
+{'loss': '0.8114', 'grad_norm': '8.761', 'learning_rate': '6.472e-06', 'epoch': '2.174'}
+{'loss': '0.8112', 'grad_norm': '6.455', 'learning_rate': '6.415e-06', 'epoch': '2.192'}
+{'loss': '0.8317', 'grad_norm': '7.561', 'learning_rate': '6.357e-06', 'epoch': '2.21'}
+{'loss': '0.8975', 'grad_norm': '7.013', 'learning_rate': '6.299e-06', 'epoch': '2.228'}
+{'loss': '0.8316', 'grad_norm': '7.588', 'learning_rate': '6.241e-06', 'epoch': '2.247'}
+{'loss': '0.771', 'grad_norm': '6.262', 'learning_rate': '6.183e-06', 'epoch': '2.265'}
+{'loss': '0.8379', 'grad_norm': '6.167', 'learning_rate': '6.125e-06', 'epoch': '2.283'}
+{'loss': '0.7974', 'grad_norm': '8.168', 'learning_rate': '6.066e-06', 'epoch': '2.301'}
+{'loss': '0.8364', 'grad_norm': '8.612', 'learning_rate': '6.008e-06', 'epoch': '2.319'}
+{'loss': '0.837', 'grad_norm': '9.167', 'learning_rate': '5.949e-06', 'epoch': '2.337'}
+{'loss': '0.8594', 'grad_norm': '8.613', 'learning_rate': '5.89e-06', 'epoch': '2.355'}
+{'loss': '0.8352', 'grad_norm': '8.073', 'learning_rate': '5.831e-06', 'epoch': '2.373'}
+{'loss': '0.7934', 'grad_norm': '6.91', 'learning_rate': '5.772e-06', 'epoch': '2.392'}
+{'loss': '0.7887', 'grad_norm': '5.242', 'learning_rate': '5.713e-06', 'epoch': '2.41'}
+{'loss': '0.7903', 'grad_norm': '7.969', 'learning_rate': '5.654e-06', 'epoch': '2.428'}
+{'loss': '0.781', 'grad_norm': '7.503', 'learning_rate': '5.594e-06', 'epoch': '2.446'}
+{'loss': '0.7885', 'grad_norm': '6.358', 'learning_rate': '5.535e-06', 'epoch': '2.464'}
+{'loss': '0.802', 'grad_norm': '9.019', 'learning_rate': '5.475e-06', 'epoch': '2.482'}
+{'loss': '0.8426', 'grad_norm': '6.603', 'learning_rate': '5.415e-06', 'epoch': '2.5'}
+{'loss': '0.7923', 'grad_norm': '7.603', 'learning_rate': '5.356e-06', 'epoch': '2.518'}
+{'loss': '0.7852', 'grad_norm': '6.399', 'learning_rate': '5.296e-06', 'epoch': '2.537'}
+{'loss': '0.7964', 'grad_norm': '6.801', 'learning_rate': '5.236e-06', 'epoch': '2.555'}
+{'loss': '0.8023', 'grad_norm': '8.784', 'learning_rate': '5.176e-06', 'epoch': '2.573'}
+{'loss': '0.7817', 'grad_norm': '6.664', 'learning_rate': '5.116e-06', 'epoch': '2.591'}
+{'loss': '0.8001', 'grad_norm': '7.33', 'learning_rate': '5.056e-06', 'epoch': '2.609'}
+{'loss': '0.7885', 'grad_norm': '6.776', 'learning_rate': '4.996e-06', 'epoch': '2.627'}
+{'loss': '0.7907', 'grad_norm': '7.884', 'learning_rate': '4.936e-06', 'epoch': '2.645'}
+{'loss': '0.7536', 'grad_norm': '7.745', 'learning_rate': '4.877e-06', 'epoch': '2.663'}
+{'loss': '0.8295', 'grad_norm': '6.84', 'learning_rate': '4.817e-06', 'epoch': '2.682'}
+{'loss': '0.7608', 'grad_norm': '6.52', 'learning_rate': '4.757e-06', 'epoch': '2.7'}
+{'loss': '0.8076', 'grad_norm': '8.367', 'learning_rate': '4.697e-06', 'epoch': '2.718'}
+{'loss': '0.8227', 'grad_norm': '10.67', 'learning_rate': '4.637e-06', 'epoch': '2.736'}
+{'loss': '0.7981', 'grad_norm': '6.635', 'learning_rate': '4.578e-06', 'epoch': '2.754'}
+{'loss': '0.74', 'grad_norm': '8.619', 'learning_rate': '4.518e-06', 'epoch': '2.772'}
+{'loss': '0.7919', 'grad_norm': '7.603', 'learning_rate': '4.458e-06', 'epoch': '2.79'}
+{'loss': '0.7717', 'grad_norm': '8.409', 'learning_rate': '4.399e-06', 'epoch': '2.808'}
+{'loss': '0.818', 'grad_norm': '6.363', 'learning_rate': '4.339e-06', 'epoch': '2.827'}
+{'loss': '0.8038', 'grad_norm': '13.65', 'learning_rate': '4.28e-06', 'epoch': '2.845'}
+{'loss': '0.8421', 'grad_norm': '7.233', 'learning_rate': '4.221e-06', 'epoch': '2.863'}
+{'loss': '0.7952', 'grad_norm': '9.204', 'learning_rate': '4.162e-06', 'epoch': '2.881'}
+{'loss': '0.7578', 'grad_norm': '9.774', 'learning_rate': '4.103e-06', 'epoch': '2.899'}
+{'loss': '0.7823', 'grad_norm': '7.776', 'learning_rate': '4.044e-06', 'epoch': '2.917'}
+{'loss': '0.7563', 'grad_norm': '7.499', 'learning_rate': '3.985e-06', 'epoch': '2.935'}
+{'loss': '0.7981', 'grad_norm': '8.468', 'learning_rate': '3.926e-06', 'epoch': '2.953'}
+{'loss': '0.776', 'grad_norm': '5.613', 'learning_rate': '3.868e-06', 'epoch': '2.972'}
+{'loss': '0.806', 'grad_norm': '8.61', 'learning_rate': '3.81e-06', 'epoch': '2.99'}
+{'loss': '0.7533', 'grad_norm': '8.772', 'learning_rate': '3.694e-06', 'epoch': '3.025'}
+{'loss': '0.7121', 'grad_norm': '8.085', 'learning_rate': '3.636e-06', 'epoch': '3.044'}
+{'loss': '0.7487', 'grad_norm': '10.44', 'learning_rate': '3.578e-06', 'epoch': '3.062'}
+{'loss': '0.7256', 'grad_norm': '7.028', 'learning_rate': '3.521e-06', 'epoch': '3.08'}
+{'loss': '0.769', 'grad_norm': '8.036', 'learning_rate': '3.464e-06', 'epoch': '3.098'}
+{'loss': '0.7427', 'grad_norm': '7.646', 'learning_rate': '3.407e-06', 'epoch': '3.116'}
+{'loss': '0.7834', 'grad_norm': '8.7', 'learning_rate': '3.35e-06', 'epoch': '3.134'}
+{'loss': '0.7204', 'grad_norm': '6.721', 'learning_rate': '3.294e-06', 'epoch': '3.152'}
+{'loss': '0.7277', 'grad_norm': '6.871', 'learning_rate': '3.238e-06', 'epoch': '3.17'}
+{'loss': '0.7531', 'grad_norm': '9.144', 'learning_rate': '3.182e-06', 'epoch': '3.189'}
+{'loss': '0.7655', 'grad_norm': '7.208', 'learning_rate': '3.126e-06', 'epoch': '3.207'}
+{'loss': '0.7335', 'grad_norm': '9.552', 'learning_rate': '3.071e-06', 'epoch': '3.225'}
+{'loss': '0.7746', 'grad_norm': '8.634', 'learning_rate': '3.016e-06', 'epoch': '3.243'}
+{'loss': '0.6898', 'grad_norm': '6.879', 'learning_rate': '2.961e-06', 'epoch': '3.261'}
+{'loss': '0.7258', 'grad_norm': '8.134', 'learning_rate': '2.906e-06', 'epoch': '3.279'}
+{'loss': '0.6855', 'grad_norm': '7.521', 'learning_rate': '2.852e-06', 'epoch': '3.297'}
+{'loss': '0.7555', 'grad_norm': '6.467', 'learning_rate': '2.798e-06', 'epoch': '3.315'}
+{'loss': '0.7322', 'grad_norm': '9.336', 'learning_rate': '2.744e-06', 'epoch': '3.334'}
+{'loss': '0.7012', 'grad_norm': '7.242', 'learning_rate': '2.691e-06', 'epoch': '3.352'}
+{'loss': '0.7719', 'grad_norm': '9.352', 'learning_rate': '2.638e-06', 'epoch': '3.37'}
+{'loss': '0.7018', 'grad_norm': '8.964', 'learning_rate': '2.586e-06', 'epoch': '3.388'}
+{'loss': '0.7148', 'grad_norm': '8.367', 'learning_rate': '2.533e-06', 'epoch': '3.406'}
+{'loss': '0.7199', 'grad_norm': '9.859', 'learning_rate': '2.481e-06', 'epoch': '3.424'}
+{'loss': '0.7269', 'grad_norm': '7.406', 'learning_rate': '2.43e-06', 'epoch': '3.442'}
+{'loss': '0.7322', 'grad_norm': '5.967', 'learning_rate': '2.379e-06', 'epoch': '3.46'}
+{'loss': '0.7082', 'grad_norm': '9.107', 'learning_rate': '2.328e-06', 'epoch': '3.479'}
+{'loss': '0.6791', 'grad_norm': '9.014', 'learning_rate': '2.277e-06', 'epoch': '3.497'}
+{'loss': '0.7387', 'grad_norm': '8.873', 'learning_rate': '2.227e-06', 'epoch': '3.515'}
+{'loss': '0.732', 'grad_norm': '6.83', 'learning_rate': '2.178e-06', 'epoch': '3.533'}
+{'loss': '0.7266', 'grad_norm': '9.512', 'learning_rate': '2.128e-06', 'epoch': '3.551'}
+{'loss': '0.7549', 'grad_norm': '9.946', 'learning_rate': '2.08e-06', 'epoch': '3.569'}
+{'loss': '0.7305', 'grad_norm': '8.203', 'learning_rate': '2.031e-06', 'epoch': '3.587'}
+{'loss': '0.7353', 'grad_norm': '8.947', 'learning_rate': '1.983e-06', 'epoch': '3.605'}
+{'loss': '0.7138', 'grad_norm': '9.233', 'learning_rate': '1.936e-06', 'epoch': '3.624'}
+{'loss': '0.7325', 'grad_norm': '8.25', 'learning_rate': '1.888e-06', 'epoch': '3.642'}
+{'loss': '0.6817', 'grad_norm': '10.04', 'learning_rate': '1.842e-06', 'epoch': '3.66'}
+{'loss': '0.7268', 'grad_norm': '9.447', 'learning_rate': '1.796e-06', 'epoch': '3.678'}
+{'loss': '0.7168', 'grad_norm': '8.764', 'learning_rate': '1.75e-06', 'epoch': '3.696'}
+{'loss': '0.7003', 'grad_norm': '7.254', 'learning_rate': '1.705e-06', 'epoch': '3.714'}
+{'loss': '0.7285', 'grad_norm': '8.368', 'learning_rate': '1.66e-06', 'epoch': '3.732'}
+{'loss': '0.6916', 'grad_norm': '7.111', 'learning_rate': '1.615e-06', 'epoch': '3.75'}
+{'loss': '0.6991', 'grad_norm': '8.659', 'learning_rate': '1.572e-06', 'epoch': '3.769'}
+{'loss': '0.6968', 'grad_norm': '7.347', 'learning_rate': '1.528e-06', 'epoch': '3.787'}
+{'loss': '0.7286', 'grad_norm': '7.411', 'learning_rate': '1.485e-06', 'epoch': '3.805'}
+{'loss': '0.7172', 'grad_norm': '8.219', 'learning_rate': '1.443e-06', 'epoch': '3.823'}
+{'loss': '0.7264', 'grad_norm': '7.064', 'learning_rate': '1.401e-06', 'epoch': '3.841'}
+{'loss': '0.7157', 'grad_norm': '8.028', 'learning_rate': '1.36e-06', 'epoch': '3.859'}
+{'loss': '0.7186', 'grad_norm': '8.514', 'learning_rate': '1.319e-06', 'epoch': '3.877'}
+{'loss': '0.7121', 'grad_norm': '8.344', 'learning_rate': '1.279e-06', 'epoch': '3.895'}
+{'loss': '0.7117', 'grad_norm': '8.773', 'learning_rate': '1.239e-06', 'epoch': '3.914'}
+{'loss': '0.7371', 'grad_norm': '8.539', 'learning_rate': '1.2e-06', 'epoch': '3.932'}
+{'loss': '0.7336', 'grad_norm': '8.603', 'learning_rate': '1.161e-06', 'epoch': '3.95'}
+{'loss': '0.6967', 'grad_norm': '7.644', 'learning_rate': '1.123e-06', 'epoch': '3.968'}
+{'loss': '0.7031', 'grad_norm': '8.398', 'learning_rate': '1.085e-06', 'epoch': '3.986'}
+{'loss': '0.7218', 'grad_norm': '8.258', 'learning_rate': '1.012e-06', 'epoch': '4.022'}
+{'loss': '0.6485', 'grad_norm': '8.933', 'learning_rate': '9.761e-07', 'epoch': '4.04'}
+{'loss': '0.6778', 'grad_norm': '8.577', 'learning_rate': '9.409e-07', 'epoch': '4.058'}
+{'loss': '0.6829', 'grad_norm': '10.65', 'learning_rate': '9.062e-07', 'epoch': '4.076'}
+{'loss': '0.709', 'grad_norm': '7.946', 'learning_rate': '8.721e-07', 'epoch': '4.094'}
+{'loss': '0.6872', 'grad_norm': '8.435', 'learning_rate': '8.386e-07', 'epoch': '4.112'}
+{'loss': '0.6763', 'grad_norm': '9.57', 'learning_rate': '8.057e-07', 'epoch': '4.131'}
+{'loss': '0.6792', 'grad_norm': '7.389', 'learning_rate': '7.734e-07', 'epoch': '4.149'}
+{'loss': '0.7168', 'grad_norm': '10.34', 'learning_rate': '7.417e-07', 'epoch': '4.167'}
+{'loss': '0.6938', 'grad_norm': '8.432', 'learning_rate': '7.106e-07', 'epoch': '4.185'}
+{'loss': '0.685', 'grad_norm': '7.865', 'learning_rate': '6.801e-07', 'epoch': '4.203'}
+{'loss': '0.6792', 'grad_norm': '8.021', 'learning_rate': '6.502e-07', 'epoch': '4.221'}
+{'loss': '0.7246', 'grad_norm': '9.886', 'learning_rate': '6.21e-07', 'epoch': '4.239'}
+{'loss': '0.6908', 'grad_norm': '6.469', 'learning_rate': '5.924e-07', 'epoch': '4.257'}
+{'loss': '0.6727', 'grad_norm': '6.776', 'learning_rate': '5.644e-07', 'epoch': '4.276'}
+{'loss': '0.6912', 'grad_norm': '8.34', 'learning_rate': '5.371e-07', 'epoch': '4.294'}
+{'loss': '0.681', 'grad_norm': '10.83', 'learning_rate': '5.104e-07', 'epoch': '4.312'}
+{'loss': '0.6797', 'grad_norm': '8.871', 'learning_rate': '4.844e-07', 'epoch': '4.33'}
+{'loss': '0.7083', 'grad_norm': '8.435', 'learning_rate': '4.59e-07', 'epoch': '4.348'}
+{'loss': '0.6844', 'grad_norm': '7.13', 'learning_rate': '4.342e-07', 'epoch': '4.366'}
+{'loss': '0.6824', 'grad_norm': '8.033', 'learning_rate': '4.101e-07', 'epoch': '4.384'}
+{'loss': '0.6837', 'grad_norm': '8.564', 'learning_rate': '3.867e-07', 'epoch': '4.402'}
+{'loss': '0.6416', 'grad_norm': '7.97', 'learning_rate': '3.639e-07', 'epoch': '4.421'}
+{'loss': '0.7106', 'grad_norm': '9.466', 'learning_rate': '3.418e-07', 'epoch': '4.439'}
+{'loss': '0.7011', 'grad_norm': '7.599', 'learning_rate': '3.204e-07', 'epoch': '4.457'}
+{'loss': '0.6561', 'grad_norm': '11.84', 'learning_rate': '2.996e-07', 'epoch': '4.475'}
+{'loss': '0.703', 'grad_norm': '7.403', 'learning_rate': '2.795e-07', 'epoch': '4.493'}
+{'loss': '0.7039', 'grad_norm': '8.471', 'learning_rate': '2.601e-07', 'epoch': '4.511'}
+{'loss': '0.6851', 'grad_norm': '9.328', 'learning_rate': '2.414e-07', 'epoch': '4.529'}
+{'loss': '0.6433', 'grad_norm': '11.41', 'learning_rate': '2.233e-07', 'epoch': '4.547'}
+{'loss': '0.6909', 'grad_norm': '9.159', 'learning_rate': '2.06e-07', 'epoch': '4.566'}
+{'loss': '0.7084', 'grad_norm': '7.828', 'learning_rate': '1.893e-07', 'epoch': '4.584'}
+{'loss': '0.6924', 'grad_norm': '9.39', 'learning_rate': '1.733e-07', 'epoch': '4.602'}
+{'loss': '0.7168', 'grad_norm': '9.445', 'learning_rate': '1.58e-07', 'epoch': '4.62'}
+{'loss': '0.6939', 'grad_norm': '6.415', 'learning_rate': '1.434e-07', 'epoch': '4.638'}
+{'loss': '0.6852', 'grad_norm': '7.02', 'learning_rate': '1.295e-07', 'epoch': '4.656'}
+{'loss': '0.7035', 'grad_norm': '7.516', 'learning_rate': '1.163e-07', 'epoch': '4.674'}
+{'loss': '0.6795', 'grad_norm': '12.22', 'learning_rate': '1.038e-07', 'epoch': '4.692'}
+{'loss': '0.6863', 'grad_norm': '7.462', 'learning_rate': '9.205e-08', 'epoch': '4.711'}
+{'loss': '0.6662', 'grad_norm': '9.385', 'learning_rate': '8.096e-08', 'epoch': '4.729'}
+{'loss': '0.6716', 'grad_norm': '7.663', 'learning_rate': '7.058e-08', 'epoch': '4.747'}
+{'loss': '0.7016', 'grad_norm': '9.921', 'learning_rate': '6.09e-08', 'epoch': '4.765'}
+{'loss': '0.7047', 'grad_norm': '8.082', 'learning_rate': '5.194e-08', 'epoch': '4.783'}
+{'loss': '0.6662', 'grad_norm': '11.48', 'learning_rate': '4.368e-08', 'epoch': '4.801'}
+{'loss': '0.6922', 'grad_norm': '6.805', 'learning_rate': '3.613e-08', 'epoch': '4.819'}
+{'loss': '0.7182', 'grad_norm': '9.358', 'learning_rate': '2.93e-08', 'epoch': '4.837'}
+{'loss': '0.6299', 'grad_norm': '7.546', 'learning_rate': '2.318e-08', 'epoch': '4.856'}
+{'loss': '0.7051', 'grad_norm': '8.362', 'learning_rate': '1.778e-08', 'epoch': '4.874'}
+{'loss': '0.6538', 'grad_norm': '8.22', 'learning_rate': '1.309e-08', 'epoch': '4.892'}
+{'loss': '0.6961', 'grad_norm': '8.72', 'learning_rate': '9.114e-09', 'epoch': '4.91'}
+{'loss': '0.6753', 'grad_norm': '10.56', 'learning_rate': '5.857e-09', 'epoch': '4.928'}
+{'loss': '0.709', 'grad_norm': '11.14', 'learning_rate': '3.316e-09', 'epoch': '4.946'}
+{'loss': '0.6981', 'grad_norm': '9.771', 'learning_rate': '1.494e-09', 'epoch': '4.964'}
+{'loss': '0.6974', 'grad_norm': '8.492', 'learning_rate': '3.882e-10', 'epoch': '4.982'}
+{'loss': '0.7277', 'grad_norm': '15.06', 'learning_rate': '5.742e-13', 'epoch': '5'}
+{'eval_loss': '0.8575', 'eval_cer': '0.1748', 'eval_wer': '0.4753', 'eval_runtime': '202.8', 'eval_samples_per_second': '6.317', 'eval_steps_per_second': '6.317', 'epoch': '5'}
+{'train_runtime': '8.027e+04', 'train_samples_per_second': '1.375', 'train_steps_per_second': '0.086', 'train_loss': '0.963', 'epoch': '5'}
+✅ Eğitim Başarıyla Tamamlandı! Toplam Süre: 22.30 saat.
+💾 En İyi LoRA Adaptörü Kaydediliyor: /home/fatih/Documents/ottoman/models/arabic_ocr_v3_rika_lora16_adapter
+================================================================================
+🔄 NİHAİ MODEL MERGE İŞLEMİ (LoRA + Base Model -> Standalone BF16)...
+================================================================================
+⏳ Temel model RAM/CPU'ya yükleniyor...
+[transformers] Qwen2_5_VLForConditionalGeneration LOAD REPORT from: /home/fatih/Documents/ottoman/Arabic-English-handwritten-OCR-v3
+Key            | Status  |
+---------------+---------+-
+lm_head.weight | MISSING |
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+✅ Merge öncesi base modelde lm_head manuel olarak embed_tokens'a bağlandı.
+⏳ LoRA adaptörü yükleniyor ve ağırlıklar birleştiriliyor...
+💾 Birleştirilmiş Model Kaydediliyor: /home/fatih/Documents/ottoman/models/arabic_ocr_v3_rika_lora16_merged
+✅ Merge işlemi başarıyla tamamlandı!
+================================================================================
+🎉 TÜM SÜREÇ TAMAMLANDI!
+   ├─ En İyi LoRA Adaptörü : /home/fatih/Documents/ottoman/models/arabic_ocr_v3_rika_lora16_adapter
+   └─ Birleştirilmiş Model : /home/fatih/Documents/ottoman/models/arabic_ocr_v3_rika_lora16_merged
+================================================================================

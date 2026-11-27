@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Latin-to-Arabic reverse-transliteration of YOK thesis page transcriptions (manuscript Section 3.2, Appendix A).
+Latin-to-Arabic reverse-transliteration of YOK thesis page transcriptions (manuscript Section 3.1, Appendix A).
 
 The system prompt is read verbatim from prompts/reverse_transliteration_system_prompt.txt, the same file that
 Appendix A of the manuscript reproduces.  The model identifier defaults to the model named in the manuscript
