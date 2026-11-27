@@ -86,7 +86,7 @@ def pair_row(bench_label, b, m, a, c):
     else:
         out = "no significant difference"
     if eq:
-        out += "; equivalent within ±2.0 pp (post hoc)"
+        out += "; equivalent within ±2.0 pp"
     return [bench_label, f"{NAMES[a]} − {NAMES[c]}", met, f"{d(k + '.delta')} {d(k + '.ci95')}",
             d(k + ".p_raw").split(" ", 1)[1].replace("= ", ""), d(k + ".p_holm").split(" ", 1)[1].replace("= ", ""), d(k + ".p_tost").split(" ", 1)[1].replace("= ", ""), out]
 

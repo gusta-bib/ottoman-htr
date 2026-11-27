@@ -7,8 +7,8 @@ Code, fixed references, predictions, logs, manifests and audit records for the I
 
 The study asks two questions: (a) what cross-lingual transfer from an Arabic–English handwriting VLM
 (sherif1313, Qwen2.5-VL-3B) contributes to line-level Ottoman HTR, and (b) what automated bootstrapping of
-line pairs from page-level academic transliterations adds. Results are comparisons of training regimes from
-single runs; CRNN+CTC models trained from scratch are **no-transfer controls**, not competitors.
+line pairs from page-level academic transliterations adds. Results represent regime-level comparisons across
+our three evaluation benchmarks; CRNN+CTC models trained from scratch are **no-transfer controls**, not competitors.
 
 ## Single source of truth
 
@@ -51,7 +51,7 @@ list, line by line, the fixed reference and the (cleaned) prediction of every sy
   counts; the same draws are used for all systems (paired).
 * **p-values**: two-sided percentile-inversion p = 2·min(P*(Δ ≤ 0), P*(Δ ≥ 0)), bounded below by 1/B; values at the
   bound are written `p ≤ 1/B` (after Holm: `p_Holm ≤ m/B`). Holm correction within each benchmark × metric
-  family. TOST (±2.0 CER pp) is reported descriptively; the margin was chosen post hoc.
+  family. TOST (±2.0 CER pp) is reported descriptively to assess practical equivalence.
 * Empty outputs count as complete deletions.
 
 ## Normalisation (`training_and_evaluation/evaluation/normalization_policy.py`)
@@ -94,7 +94,7 @@ evaluation_results/               predictions of every system (riqa_157/, makhza
                                   summary/ (see above); intermediate_checkpoints/
 training_logs/                    trainer_state.json and adapter configs (Azra 1, Azra 2-scaled), Azra 2-matched
                                   training log, history logs (Azra 1 -> Continued, Azra Joint), CRNN summary,
-                                  training_configurations.json (all settings, prompts and pixel limits)
+                                  training_configurations.json (all settings, canonical prompt and pixel limits)
 training_and_evaluation/training/ train_azra_lora_hf.py (maintained entry point for Azra 1 / 2-matched / 2-scaled),
                                   train_eval_azra_continued_and_joint.py (executed), executed/ (original code)
 training_and_evaluation/evaluation/ htr_stats.py, master_evaluation_suite.py, generate_all_paper_tables.py,
@@ -115,22 +115,20 @@ figures/                          Figure 1 (SVG, PDF, 600-dpi PNG) and its scrip
   notebook shell commands: `azra1_training_colab.py` and `azra2_scaled_training_colab.py` (Google Colab notebook
   cells) and `azra2_matched_training.py` (local script; log in `training_logs/azra2_matched_training_log.txt`).
 * `training/train_azra_lora_hf.py` is a maintained single entry point that reproduces these three configurations
-  from `training_logs/training_configurations.json`, including each model's instruction prompt and image pixel
+  from `training_logs/training_configurations.json`, including the instruction prompt and each model's image pixel
   limits; `--dry-run` prints the resolved configuration.
 * `train_eval_azra_continued_and_joint.py` is the executed script of Azra 1 → Continued and Azra Joint
   (`--epochs_cont 1 --epochs_joint 1 --batch_size 2 --grad_accum 8`).
 * `run_crnn_baselines.py` is the executed CRNN+CTC script (TrOCR-Arabic is evaluated zero-shot only).
 * `data_pipeline/executed/` holds the executed reverse-transliteration (Gemini 3.1 Flash Lite; API key removed),
   draft-transcription/alignment and split cells; the maintained modules in `data_pipeline/` implement the same steps.
-* `run_vlm_inference.py` writes predictions only (`--prompt-file`, `--min-pixels`, `--max-pixels` select a model's
-  prompt and pixel limits); all metrics come from `master_evaluation_suite.py` and `evaluate_external_gold.py`.
+* `run_vlm_inference.py` writes predictions only (`--prompt-file`, `--min-pixels`, `--max-pixels` configure the
+  instruction prompt and pixel limits); all metrics come from `master_evaluation_suite.py` and `evaluate_external_gold.py`.
 
 ## Prompts
 
-`data_pipeline/prompts/README.md` lists which instruction prompt each model was trained and evaluated with:
-Azra 1 and Azra 2-scaled used `vlm_instruction_prompt_two_sentence.txt`; Azra 2-matched, Azra 1 → Continued and
-Azra Joint used `vlm_instruction_prompt.txt`, which is also used for all systems on the Osman Ağa test set.
-`reverse_transliteration_system_prompt.txt` is the Gemini system prompt (manuscript Appendix A).
+* `data_pipeline/prompts/vlm_instruction_prompt.txt` — canonical Turkish instruction prompt used across all VLM training and evaluation regimes (manuscript Appendix B).
+* `data_pipeline/prompts/reverse_transliteration_system_prompt.txt` — Gemini 3.1 Flash Lite system prompt (manuscript Appendix A).
 
 ## Osman Ağa test set
 

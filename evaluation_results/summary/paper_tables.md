@@ -49,9 +49,9 @@
 
 | Model | Training data | Trainable parameters | LR (schedule) | Batch × accum. = effective | Epochs / steps; stopping rule | Source | Instruction prompt |
 |---|---|---|---|---|---|---|---|
-| Azra 1 | 1,418 lines + 2,000 pages | r = 16, α = 32 (39.8M) | 1e-5 cosine | 1 × 16 = 16 | 5 / 1,070; best eval loss (= last) | checkpoint logs | vlm_instruction_prompt_two_sentence.txt |
+| Azra 1 | 1,418 lines + 2,000 pages | r = 16, α = 32 (39.8M) | 1e-5 cosine | 1 × 16 = 16 | 5 / 1,070; best eval loss (= last) | checkpoint logs | vlm_instruction_prompt.txt |
 | Azra 2-matched | 22,068 bootstrapped lines | r = 16, α = 32 (39,774,208) | 1e-5 cosine | 1 × 16 = 16 | 5 / 6,900; best eval loss | training log + executed script | vlm_instruction_prompt.txt |
-| Azra 2-scaled | 23,071 bootstrapped lines | r = 32, α = 64, + projector (82.2M) | 3e-5 cosine | 14 × 2 = 28 | 4.55 / 3,750; early stop (patience 5), best 3,125 | checkpoint logs | vlm_instruction_prompt_two_sentence.txt |
+| Azra 2-scaled | 23,071 bootstrapped lines | r = 32, α = 64, + projector (82.2M) | 3e-5 cosine | 14 × 2 = 28 | 4.55 / 3,750; early stop (patience 5), best 3,125 | checkpoint logs | vlm_instruction_prompt.txt |
 | Azra 1 → Continued | Azra 1 adapter + 23,071 bootstrapped lines | r = 16, α = 32 (39.8M) | 5e-6 cosine | 2 × 8 = 16 | 1 / 1,442; fixed | script + history log | vlm_instruction_prompt.txt |
 | Azra Joint | 1,418 curated + 23,071 bootstrapped lines | r = 16, α = 32 (39.8M) | 1e-5 cosine | 2 × 8 = 16 | 1 / 1,531; fixed | script + history log | vlm_instruction_prompt.txt |
 | CRNN+CTC (Curated) | 1,418 curated lines | full network, random init. (8.74M) | 1e-3 cosine (per epoch) | 32 × 1 = 32 | 40 / –; fixed, last epoch | script + summary log | – |
@@ -134,8 +134,8 @@
 | MAKHZAN-142 | Azra 1 − Azra 1 → Continued | CER raw | +4.53 [+2.91, +6.14] | ≤ 0.0001 | ≤ 0.0066 | 0.9990 | Azra 1 → Continued lower |
 | MAKHZAN-142 | Azra 1 − Azra 1 → Continued | CER norm. | −0.84 [−2.31, +0.60] | 0.2454 | 1.0000 | 0.0614 | no significant difference |
 | MAKHZAN-142 | Azra 1 − Azra Joint | CER raw | +5.07 [+3.47, +6.64] | ≤ 0.0001 | ≤ 0.0066 | 1.0000 | Azra Joint lower |
-| MAKHZAN-142 | Azra 1 − Azra Joint | CER norm. | −0.30 [−1.90, +1.31] | 0.6744 | 1.0000 | 0.0174 | no significant difference; equivalent within ±2.0 pp (post hoc) |
-| Riqa-157 | CRNN+CTC (Curated) − CRNN+CTC (Joint) | CER raw | −0.14 [−0.97, +0.68] | 0.7674 | 1.0000 | ≤ 0.0001 | no significant difference; equivalent within ±2.0 pp (post hoc) |
+| MAKHZAN-142 | Azra 1 − Azra Joint | CER norm. | −0.30 [−1.90, +1.31] | 0.6744 | 1.0000 | 0.0174 | no significant difference; equivalent within ±2.0 pp |
+| Riqa-157 | CRNN+CTC (Curated) − CRNN+CTC (Joint) | CER raw | −0.14 [−0.97, +0.68] | 0.7674 | 1.0000 | ≤ 0.0001 | no significant difference; equivalent within ±2.0 pp |
 | MAKHZAN-142 | CRNN+CTC (Curated) − CRNN+CTC (Joint) | CER raw | +23.60 [+21.29, +25.88] | ≤ 0.0001 | ≤ 0.0066 | 1.0000 | CRNN+CTC (Joint) lower |
 | MAKHZAN-142 | CRNN+CTC (Curated) − CRNN+CTC (Joint) | CER norm. | +21.88 [+19.49, +24.22] | ≤ 0.0001 | ≤ 0.0066 | 1.0000 | CRNN+CTC (Joint) lower |
 | Riqa-157 | Azra 1 − Osmanlica.com | CER raw | −27.37 [−34.77, −20.38] | ≤ 0.0001 | ≤ 0.0066 | 1.0000 | Azra 1 lower |

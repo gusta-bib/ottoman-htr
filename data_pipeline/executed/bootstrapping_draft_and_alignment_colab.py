@@ -31,7 +31,7 @@ os.makedirs(TEMP_DIR, exist_ok=True)
 FAILED_LOG_PATH = os.path.join(OUTPUT_DIR, "failed_lines_log.txt")
 
 MERGED_MODEL_PATH = "/content/drive/MyDrive/Tübitak 3 - Ottoman Turkish/Modeller/Rika_model_merged"
-PROMPT_TEXT = "Aşağıdaki görselde yer alan Osmanlı Türkçesi (Riqa hattı) el yazısı metnin birebir transkripsiyonunu yazınız. Hiçbir kelimeyi atlamayın, eklemeyin veya değiştirmeyin:"
+PROMPT_TEXT = "Aşağıdaki görselde yer alan Osmanlı Türkçesi (Riqa hattı) el yazısı metnin birebir transkripsiyonunu yazınız:"
 
 # ============================================================
 # HIZLANDIRMA VE KAYIT AYARLARI

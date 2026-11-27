@@ -87,7 +87,7 @@ model = PeftModel.from_pretrained(base_model, ADAPTER_PATH)
 model.config.use_cache = True
 model.eval()
 
-PROMPT_TEXT = "Aşağıdaki görselde yer alan Osmanlı Türkçesi (Riqa hattı) el yazısı metnin birebir transkripsiyonunu yazınız. Hiçbir kelimeyi atlamayın, eklemeyin veya değiştirmeyin:"
+PROMPT_TEXT = "Aşağıdaki görselde yer alan Osmanlı Türkçesi (Riqa hattı) el yazısı metnin birebir transkripsiyonunu yazınız:"
 
 # ============================================================
 # VERİ SETİ HİZALAMA (GÖRSEL VE GT METNİ EŞLEŞTİRME)

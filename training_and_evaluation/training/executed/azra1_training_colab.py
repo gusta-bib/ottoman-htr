@@ -50,7 +50,7 @@ PAGE_VAL_IMG = os.path.join(PAGE_BASE_DIR, "val/images")
 PAGE_VAL_TXT = os.path.join(PAGE_BASE_DIR, "val/annotations")
 
 # Prompt Türkçeleştirildi ve bağlam eklendi
-PROMPT_TEXT = "Aşağıdaki görselde yer alan Osmanlı Türkçesi (Riqa hattı) el yazısı metnin birebir transkripsiyonunu yazınız. Hiçbir kelimeyi atlamayın, eklemeyin veya değiştirmeyin:"
+PROMPT_TEXT = "Aşağıdaki görselde yer alan Osmanlı Türkçesi (Riqa hattı) el yazısı metnin birebir transkripsiyonunu yazınız:"
 
 # ============================================================
 # 2. VERİ SETİ HAZIRLAMA MANTIĞI

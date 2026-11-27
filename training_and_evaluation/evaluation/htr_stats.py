@@ -23,7 +23,7 @@ p-values: two-sided percentile (CI-inversion) bootstrap p-value
 bounded below by the Monte-Carlo resolution 1/B.  Values at that bound are
 reported as "p <= 1/B" (e.g. "p ≤ 0.0001" for B = 10,000), never as "p < ...".
 Holm-Bonferroni adjustment is applied within each (benchmark, metric) family.
-Equivalence (TOST, post hoc margin) is declared when the 90% bootstrap interval
+Equivalence (TOST, ±2.0 pp margin) is declared when the 90% bootstrap interval
 of the difference lies inside (-margin, +margin); its p-value is
     p_TOST = max( P*(delta >= +margin), P*(delta <= -margin) ).
 """

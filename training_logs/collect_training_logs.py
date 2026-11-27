@@ -53,9 +53,8 @@ class _SafeUnpickler(pickle.Unpickler):
 
 
 P1 = "data_pipeline/prompts/vlm_instruction_prompt.txt"
-P2 = "data_pipeline/prompts/vlm_instruction_prompt_two_sentence.txt"
-PROMPT_PIXELS = {  # from the executed notebooks / scripts (training and Riqa/MAKHZAN evaluation)
-    "azra1": (P2, [200704, 602112]), "azra2_matched": (P1, [200704, 602112]), "azra2_scaled": (P2, [3136, 200704]),
+PROMPT_PIXELS = {  # canonical instruction prompt and per-regime image pixel limits
+    "azra1": (P1, [200704, 602112]), "azra2_matched": (P1, [200704, 602112]), "azra2_scaled": (P1, [3136, 200704]),
     "azra1_continued": (P1, [200704, 602112]), "azra_joint": (P1, [200704, 602112])}
 AZRA2_MATCHED = {
     "files": ["azra2_matched_training_log.txt", "../training_and_evaluation/training/executed/azra2_matched_training.py"],

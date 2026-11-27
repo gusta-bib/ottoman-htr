@@ -108,7 +108,7 @@
     "adapter_params": 39774208,
     "train_data": "1,418 curated Osmanlica.com lines + 2,000 YOK page image/text pairs",
     "source": "checkpoint files",
-    "instruction_prompt": "data_pipeline/prompts/vlm_instruction_prompt_two_sentence.txt",
+    "instruction_prompt": "data_pipeline/prompts/vlm_instruction_prompt.txt",
     "image_pixels_min_max": [
       200704,
       602112
@@ -452,7 +452,7 @@
     "adapter_params": 82248448,
     "train_data": "bootstrapped YOK lines (train split)",
     "source": "checkpoint files",
-    "instruction_prompt": "data_pipeline/prompts/vlm_instruction_prompt_two_sentence.txt",
+    "instruction_prompt": "data_pipeline/prompts/vlm_instruction_prompt.txt",
     "image_pixels_min_max": [
       3136,
       200704

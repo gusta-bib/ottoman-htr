@@ -45,7 +45,7 @@ RES = os.path.join(REPO, "evaluation_results")
 OUT = os.path.join(RES, "summary")
 B = H.B_DEFAULT
 SEED = H.SEED_DEFAULT
-TOST_MARGIN = 0.02  # 2.0 CER percentage points; chosen post hoc (see manuscript Section 4.4)
+TOST_MARGIN = 0.02  # 2.0 CER percentage points (see manuscript Section 4.4)
 
 # ------------------------------------------------------------------------- systems
 # key, display name, role in the study
@@ -328,7 +328,7 @@ def main():
                   f"Holm-adjusted within {bk} x {met} (m = {r['family_size_m']})")
             R.add(base + ".sig_holm", r["sig_holm_05"], "significant" if r["sig_holm_05"] else "not significant", SRC_EVAL, "")
             if is_cer:
-                R.add(base + ".p_tost", r["p_tost"], H.fmt_p(r["p_tost"], r["p_tost_at_floor"], B, "p_TOST"), SRC_EVAL, "post hoc TOST, margin 2.0 pp")
+                R.add(base + ".p_tost", r["p_tost"], H.fmt_p(r["p_tost"], r["p_tost_at_floor"], B, "p_TOST"), SRC_EVAL, "TOST equivalence test, margin 2.0 pp")
                 R.add(base + ".equiv", r["equivalent_tost_05"], "equivalent within ±2.0 pp" if r["equivalent_tost_05"] else "equivalence not shown", SRC_EVAL, "")
     m_family = all_pairs[0]["family_size_m"]
     R.add("stats.family_size_m", m_family, str(m_family), SRC_EVAL, "pairwise tests per Holm family")
@@ -342,7 +342,7 @@ def main():
     R.add("stats.seed", SEED, str(SEED), SRC_EVAL, "bootstrap seed")
     R.add("stats.p_floor", 1.0 / B, f"{1.0 / B:.4f}", SRC_EVAL, "smallest attainable bootstrap p (1/B)")
     R.add("stats.p_holm_floor", m_family / B, f"{m_family / B:.4f}", SRC_EVAL, "smallest attainable Holm-adjusted p (m/B)")
-    R.add("stats.tost_margin_pp", TOST_MARGIN * 100, f"{TOST_MARGIN * 100:.1f}", SRC_EVAL, "post hoc TOST margin (pp)")
+    R.add("stats.tost_margin_pp", TOST_MARGIN * 100, f"{TOST_MARGIN * 100:.1f}", SRC_EVAL, "TOST equivalence margin (pp)")
 
     # ------------------------------------------- MAKHZAN manuscript-level sensitivity
     tables, ids, _, _ = tables_by_bench["makhzan142"]

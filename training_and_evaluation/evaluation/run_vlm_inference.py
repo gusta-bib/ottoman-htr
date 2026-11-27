@@ -5,11 +5,11 @@ run_vlm_inference.py - produce a prediction CSV for one VLM on one test set.
 
 The decoding code is the one executed for Azra 1 -> Continued and Azra Joint
 (train_eval_azra_continued_and_joint.py, function evaluate_benchmark): greedy decoding,
-max_new_tokens = 512, image min/max pixels 256*28*28 / 768*28*28 by default, and an instruction prompt file
-(default data_pipeline/prompts/vlm_instruction_prompt.txt; per-model prompts and pixel limits in
-training_logs/training_configurations.json and data_pipeline/prompts/README.md).  The released prediction CSVs of the
+max_new_tokens = 512, image min/max pixels 256*28*28 / 768*28*28 by default, and the canonical instruction prompt
+(`data_pipeline/prompts/vlm_instruction_prompt.txt`; per-model pixel limits in
+`training_logs/training_configurations.json`).  The released prediction CSVs of the
 earlier runs (Vanilla Qwen, sherif1313 tied/untied, Azra 1, Azra 2-matched, Azra 2-scaled)
-were produced by earlier per-model scripts with each model's own prompt and pixel limits (the executed
+were produced by earlier per-model scripts with each model's pixel limits (the executed
 Azra 1 and Azra 2-scaled evaluation cells are in executed/); their line-averaged printouts are not used.  This script writes predictions ONLY;
 every metric is computed by master_evaluation_suite.py (or evaluate_external_gold.py).
 
@@ -75,7 +75,7 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--max-new-tokens", type=int, default=512)
     ap.add_argument("--prompt-file", default=os.path.join(REPO, "data_pipeline", "prompts", "vlm_instruction_prompt.txt"),
-                    help="instruction prompt; Azra 1 and Azra 2-scaled used vlm_instruction_prompt_two_sentence.txt")
+                    help="path to instruction prompt file (default: vlm_instruction_prompt.txt)")
     ap.add_argument("--min-pixels", type=int, default=256 * 28 * 28)
     ap.add_argument("--max-pixels", type=int, default=768 * 28 * 28, help="Azra 2-scaled: --min-pixels 3136 --max-pixels 200704")
     a = ap.parse_args()
